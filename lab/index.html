@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220">
+<title>HAMZWORKERZ LAB</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root { --bg:#0d1220; --panel:#161d2f; --panel-line:#2a3550; --text:#e8ecf7; --muted:#8f9ac0; --accent:#7be0a4; }
+  html, body { min-height: 100%; }
+  body { background: radial-gradient(1000px 520px at 50% -10%, #1c3a35 0, transparent 60%), var(--bg); color: var(--text);
+    font-family: "Courier New", ui-monospace, monospace; padding: 7vh 20px 60px; display: flex; flex-direction: column; align-items: center; }
+  header { text-align: center; margin-bottom: 44px; }
+  h1 { font-size: clamp(24px, 7vw, 48px); letter-spacing: .1em; color: #fff; text-shadow: 0 0 12px rgba(123,224,164,.55), 0 0 30px rgba(123,224,164,.25); }
+  header p { margin-top: 12px; color: var(--muted); font-size: 13px; letter-spacing: .22em; }
+  .grid { width: 100%; max-width: 760px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 16px; padding: 22px 22px 20px;
+    text-decoration: none; color: inherit; transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: var(--card-accent, var(--accent)); box-shadow: 0 12px 32px rgba(0,0,0,.45); outline: none; }
+  .icon { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; font-size: 30px; background: rgba(123,224,164,.12); border: 1px solid var(--card-accent, var(--accent)); }
+  .card h2 { margin-top: 16px; font-size: 20px; letter-spacing: .06em; color: var(--card-accent, var(--accent)); }
+  .card .desc { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6; flex: 1; }
+  .card .play { margin-top: 18px; font-size: 13px; letter-spacing: .18em; }
+  .card .play::after { content: " \25B6"; color: var(--card-accent, var(--accent)); }
+  footer { margin-top: 44px; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>HAMZWORKERZ LAB</h1>
+    <p>LEARN BY TOUCHING</p>
+  </header>
+  <main class="grid">
+    <a class="card" style="--card-accent:#7be0a4" href="markdown/">
+      <div class="icon">✍️</div>
+      <h2>Markdown 体験</h2>
+      <p class="desc">左に書くと、右でどう見えるかがその場でわかります。見出し・リスト・表・リンクなど、見本を押して試せます。</p>
+      <span class="play">OPEN</span>
+    </a>
+    <a class="card" style="--card-accent:#6cb6ff" href="git/">
+      <div class="icon">🌿</div>
+      <h2>Git 体験</h2>
+      <p class="desc">練習用の Git で、add・commit・log・diff を試せます。ファイル・ステージ・履歴の3つの場所が、コマンドごとに動きます。</p>
+      <span class="play">OPEN</span>
+    </a>
+    <a class="card" style="--card-accent:#ffb454" href="github/">
+      <div class="icon">🐙</div>
+      <h2>GitHub風 体験</h2>
+      <p class="desc">コマンドなしで、ボタンだけで体験。リポジトリを作り、ファイルを編集して記録し、履歴と変更点を見ます。練習用の画面です。</p>
+      <span class="play">OPEN</span>
+    </a>
+    <a class="card" style="--card-accent:#b79bff" href="mcp/">
+      <div class="icon">🔌</div>
+      <h2>MCP 体験</h2>
+      <p class="desc">AI が外の道具を使うとき、裏でどんなやりとりが流れるか。1ステップずつ「次へ」で進めて、中身のデータまで見られます。模擬です。</p>
+      <span class="play">OPEN</span>
+    </a>
+    <a class="card" style="--card-accent:#ff9ec7" href="agent/">
+      <div class="icon">🤖</div>
+      <h2>AIエージェント体験</h2>
+      <p class="desc">考える→道具を使う→結果を見る、のループと、AI の記憶が積み上がる様子を、1ステップずつ見られます。模擬です。</p>
+      <span class="play">OPEN</span>
+    </a>
+    <a class="card" style="--card-accent:#7be0a4" href="download/">
+      <div class="icon">📦</div>
+      <h2>教材ダウンロード</h2>
+      <p class="desc">講座や本で使う教材ファイル。Codex × GitHub Desktop の演習キット（ZIP）を配布しています。</p>
+      <span class="play">OPEN</span>
+    </a>
+  </main>
+  <footer>ブラウザ内で動きます。入力した内容は送信されません。</footer>
+</body>
+</html>
