@@ -50,7 +50,11 @@
   .box.drag textarea { background: #14263a; }
   .msg { padding: 6px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
   .msg:empty { display: none; }
+  .box > .hd { flex-wrap: wrap; }
+  #printSrc { display: none; }
   @media print {
+    body.print-src .cols { display: none !important; }
+    body.print-src #printSrc { display: block; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #000; font: 11pt/1.7 ui-monospace, "BIZ UDGothic", "MS Gothic", monospace; }
     @page { margin: 15mm; }
     body { background: #fff; color: #000; padding: 0; max-width: none; }
     .back, body > h1, .lead, .chips, .hint, .cols > .box:first-child, .msg, .box > .hd, #src { display: none !important; }
@@ -71,7 +75,7 @@
 
 <div class="cols">
   <div class="box">
-    <div class="hd"><span>書く（Markdown）</span><span class="tools"><button id="open" type="button" title="Markdown / HTML / テキストのファイルを読み込みます">📂 開く</button><button id="clear" type="button">全部消す</button></span></div>
+    <div class="hd"><span>書く（Markdown）</span><span class="tools"><button id="open" type="button" title="Markdown / HTML / テキストのファイルを読み込みます">📂 開く</button><button id="clear" type="button">全部消す</button><button id="printMd" type="button" title="書いた文章（Markdown の記号のまま）を印刷します">🖨 印刷</button><button id="saveMd" type="button" title="書いた内容を .md ファイルとして保存します">💾 .md 保存</button></span></div>
     <input type="file" id="file" accept=".md,.markdown,.txt,.html,.htm,text/markdown,text/plain,text/html" hidden>
     <textarea id="md" spellcheck="false" aria-label="Markdown を入力" placeholder="ここに書きます。ファイルをドロップしても読み込めます。"></textarea>
     <div class="msg" id="msg" role="status"></div>
@@ -79,11 +83,13 @@
   <div class="box">
     <div class="hd"><span>結果</span>
       <span class="tabs"><button type="button" id="tPrev" class="on">見た目</button><button type="button" id="tSrc">HTML</button><button type="button" id="print" title="結果の見た目を印刷します（PDF保存もできます）">🖨 印刷</button></span>
+      <span class="tools"><button type="button" id="saveDocx" title="結果を Word 文書として保存します">📄 Word 保存</button><button type="button" id="saveHtml" title="結果を Web ページ（HTML）として保存します">🌐 HTML 保存</button></span>
     </div>
     <div id="out" aria-live="polite"></div>
     <pre id="src"></pre>
   </div>
 </div>
+<pre id="printSrc"></pre>
 <p class="hint">ブラウザの中だけで動きます。書いた内容は送信されません（この端末のブラウザに自動で保存します）。</p>
 
 <script>
@@ -231,7 +237,7 @@ function render(text) {
   return o.join('\n');
 }
 
-let loaded = '', loadedText = null;
+let loaded = '', loadedText = null, fileName = '';
 function update() {
   let h; try { h = sanitize(/^\s*(<!doctype html|<html[\s>])/i.test(md.value) ? md.value : render(md.value)); } catch (e) { h = '<p>表示できませんでした: ' + esc(String(e)) + '</p>'; }
   out.innerHTML = h || '<p style="color:#8a93a8">ここに結果が出ます。</p>';
@@ -243,6 +249,242 @@ md.addEventListener('input', update);
 $('tPrev').onclick = () => { out.style.display = ''; src.style.display = 'none'; $('tPrev').classList.add('on'); $('tSrc').classList.remove('on'); };
 $('tSrc').onclick = () => { out.style.display = 'none'; src.style.display = 'block'; $('tSrc').classList.add('on'); $('tPrev').classList.remove('on'); };
 $('print').onclick = () => window.print();
+
+/* ---------- 保存（.md / HTML / Word）と、本文の印刷 ---------- */
+function baseName() {
+  const h = out.querySelector('h1, h2, h3');
+  const n = (fileName.replace(/\.[^.]+$/, '') || (h ? h.textContent : '') || 'markdown').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '_').trim();
+  return n.slice(0, 60) || 'markdown';
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  $('msg').textContent = '「' + name + '」を保存しました（ダウンロード先を確認してください）。';
+}
+const hasText = () => { if (md.value.trim()) return true; $('msg').textContent = '内容がありません。先に何か書いてください。'; return false; };
+const resultHtml = () => sanitize(/^\s*(<!doctype html|<html[\s>])/i.test(md.value) ? md.value : render(md.value));
+
+$('saveMd').onclick = () => { if (hasText()) download(new Blob([md.value], { type: 'text/markdown;charset=utf-8' }), baseName() + '.md'); };
+
+$('printMd').onclick = () => {
+  if (!hasText()) return;
+  $('printSrc').textContent = md.value;
+  document.body.classList.add('print-src');
+  const done = () => { document.body.classList.remove('print-src'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+};
+
+$('saveHtml').onclick = () => {
+  if (!hasText()) return;
+  const css = 'body{max-width:760px;margin:2em auto;padding:0 16px;font-family:system-ui,"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.8;color:#1d2433}' +
+    'h1,h2{border-bottom:1px solid #d8deea;padding-bottom:.2em}h1,h2,h3,h4{line-height:1.35}blockquote{margin:.8em 0;padding:.1em 1em;border-left:4px solid #9db2d9;background:#f2f5fb}' +
+    'code{background:#eef1f7;padding:.1em .35em;border-radius:4px}pre{background:#f4f6fa;border:1px solid #c9d1e2;padding:12px 14px;border-radius:8px;white-space:pre-wrap}pre code{background:none;padding:0}' +
+    'table{border-collapse:collapse}th,td{border:1px solid #c9d1e2;padding:6px 12px}th{background:#eef2fa}img{max-width:100%}li.task{list-style:none;margin-left:-1.3em}';
+  const doc = '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(baseName()) +
+    '</title>\n<style>' + css + '</style>\n</head>\n<body>\n' + resultHtml() + '\n</body>\n</html>\n';
+  download(new Blob([doc], { type: 'text/html;charset=utf-8' }), baseName() + '.html');
+};
+
+/* ----- Word（.docx）: 外部ライブラリを使わず、ここで組み立てる ----- */
+function makeDocx(html) {
+  const body = new DOMParser().parseFromString('<!doctype html><body>' + html, 'text/html').body;
+  const X = t => String(t).replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ud800-\udfff\ue000-\ufffd]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const links = [], nums = [];
+  const BLOCKS = /^(address|article|aside|blockquote|center|dd|details|dl|dt|div|figure|figcaption|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|ul)$/;
+  const isBlock = n => n.nodeType === 1 && BLOCKS.test(n.localName);
+  const alignOf = el => { const a = (el.style && el.style.textAlign) || el.getAttribute('align') || (el.localName === 'center' ? 'center' : ''); return /^(center|right|left)$/i.test(a) ? a.toLowerCase() : ''; };
+
+  const run = (text, f) => {
+    const pr = (f.link ? '<w:rStyle w:val="Hyperlink"/>' : '') + (f.code ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>' : '') +
+      (f.b ? '<w:b/>' : '') + (f.i ? '<w:i/>' : '') + (f.s ? '<w:strike/>' : '') + (f.u ? '<w:u w:val="single"/>' : '') +
+      (f.code && !f.pre ? '<w:shd w:val="clear" w:color="auto" w:fill="EEF1F7"/>' : '') + (f.va ? '<w:vertAlign w:val="' + f.va + '"/>' : '');
+    return '<w:r>' + (pr ? '<w:rPr>' + pr + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + X(text) + '</w:t></w:r>';
+  };
+  const inline = (n, f) => {
+    if (n.nodeType === 3) {
+      if (f.pre) return n.nodeValue.split('\n').map((t, i) => (i ? '<w:r><w:br/></w:r>' : '') + (t ? run(t.replace(/\t/g, '    '), f) : '')).join('');
+      const t = n.nodeValue.replace(/[ \t\r\n]+/g, ' ');
+      return t ? run(t, f) : '';
+    }
+    if (n.nodeType !== 1) return '';
+    const tag = n.localName;
+    if (tag === 'br') return '<w:r><w:br/></w:r>';
+    if (tag === 'img') return run('［画像: ' + (n.getAttribute('alt') || n.getAttribute('src') || '') + '］', Object.assign({}, f, { i: true }));
+    const g = Object.assign({}, f);
+    if (/^(strong|b|th)$/.test(tag)) g.b = true;
+    if (/^(em|i|cite|dfn)$/.test(tag)) g.i = true;
+    if (/^(del|s|strike)$/.test(tag)) g.s = true;
+    if (/^(u|ins)$/.test(tag)) g.u = true;
+    if (/^(code|kbd|samp|tt)$/.test(tag)) g.code = true;
+    if (tag === 'sup') g.va = 'superscript';
+    if (tag === 'sub') g.va = 'subscript';
+    const href = tag === 'a' ? n.getAttribute('href') || '' : '';
+    if (/^(https?:|mailto:)/i.test(href)) {
+      links.push(href); g.link = true;
+      return '<w:hyperlink r:id="rLink' + links.length + '">' + Array.from(n.childNodes).map(c => inline(c, g)).join('') + '</w:hyperlink>';
+    }
+    return Array.from(n.childNodes).map(c => inline(c, g)).join('');
+  };
+  const para = (runs, o) => {
+    const pr = (o.style ? '<w:pStyle w:val="' + o.style + '"/>' : '') + (o.num ? '<w:numPr><w:ilvl w:val="' + o.num.lvl + '"/><w:numId w:val="' + o.num.id + '"/></w:numPr>' : '') +
+      (o.hr ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="B7C0D4"/></w:pBdr>' : '') +
+      (o.indent ? '<w:ind w:left="' + o.indent + '"/>' : '') + (o.align ? '<w:jc w:val="' + o.align + '"/>' : '');
+    return '<w:p>' + (pr ? '<w:pPr>' + pr + '</w:pPr>' : '') + runs + '</w:p>';
+  };
+  const ctxPara = (c, extra) => Object.assign({ style: c.quote ? 'Quote' : '', align: c.align, indent: c.indent }, extra || {});
+
+  // 子ノードを順に見て、文章はまとめて段落にし、ブロックはそれぞれ変換する
+  const flow = (node, c, f) => {
+    let o = '', buf = [];
+    const flush = () => {
+      if (buf.some(n => n.nodeType === 1 || n.nodeValue.trim())) o += para(buf.map(n => inline(n, f || {})).join(''), ctxPara(c));
+      buf = [];
+    };
+    Array.from(node.childNodes).forEach(n => { if (isBlock(n)) { flush(); o += block(n, c); } else buf.push(n); });
+    flush();
+    return o;
+  };
+
+  const list = (el, c, lvl, numId) => {
+    const ordered = el.localName === 'ol';
+    let id = numId;
+    if (!ordered) id = 1;
+    else { nums.push(parseInt(el.getAttribute('start'), 10) || 1); id = nums.length + 1; }
+    let o = '';
+    Array.from(el.children).filter(li => li.localName === 'li').forEach(li => {
+      const inl = [], subs = [];
+      Array.from(li.childNodes).forEach(n => {
+        if (n.nodeType === 1 && /^(ul|ol)$/.test(n.localName)) subs.push(n);
+        else if (n.nodeType === 1 && n.localName === 'p') inl.push(...n.childNodes);
+        else inl.push(n);
+      });
+      const task = li.classList.contains('task');
+      o += para(inl.map(n => inline(n, {})).join(''), task
+        ? { indent: 420 * (lvl + 1) }
+        : { style: 'ListParagraph', num: { lvl: Math.min(lvl, 8), id } });
+      subs.forEach(s => { o += list(s, c, lvl + 1, id); });
+    });
+    return o;
+  };
+
+  const table = (el, c) => {
+    const rows = Array.from(el.querySelectorAll('tr')).filter(tr => tr.closest('table') === el);
+    if (!rows.length) return '';
+    const grid = [];
+    rows.forEach((tr, y) => {
+      grid[y] = grid[y] || [];
+      let x = 0;
+      Array.from(tr.children).filter(td => /^(td|th)$/.test(td.localName)).forEach(td => {
+        while (grid[y][x]) x++;
+        const cs = Math.max(1, Math.min(50, td.colSpan || 1)), rs = Math.max(1, Math.min(rows.length - y, td.rowSpan || 1));
+        for (let dy = 0; dy < rs; dy++) { grid[y + dy] = grid[y + dy] || []; for (let dx = 0; dx < cs; dx++) grid[y + dy][x + dx] = { td, first: dy === 0 && dx === 0, lead: dx === 0, cs, rs }; }
+        x += cs;
+      });
+    });
+    const cols = Math.max(1, ...grid.map(r => r.length)), w = Math.floor(9638 / cols);
+    const edge = n => '<w:' + n + ' w:val="single" w:sz="4" w:space="0" w:color="A9B4C9"/>';
+    let o = '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(edge).join('') +
+      '</w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + ('<w:gridCol w:w="' + w + '"/>').repeat(cols) + '</w:tblGrid>';
+    grid.forEach(row => {
+      o += '<w:tr>';
+      for (let x = 0; x < cols; x++) {
+        const g = row[x];
+        if (!g) { o += '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/></w:tcPr><w:p/></w:tc>'; continue; }
+        if (!g.lead) continue;
+        const th = g.td.localName === 'th';
+        const pr = '<w:tcW w:w="' + (w * g.cs) + '" w:type="dxa"/>' + (g.cs > 1 ? '<w:gridSpan w:val="' + g.cs + '"/>' : '') +
+          (g.rs > 1 ? '<w:vMerge' + (g.first ? ' w:val="restart"' : '') + '/>' : '') + (th ? '<w:shd w:val="clear" w:color="auto" w:fill="EEF2FA"/>' : '');
+        let inner = g.first ? flow(g.td, { align: alignOf(g.td) || c.align }, th ? { b: true } : {}) : '';
+        if (!inner || inner.endsWith('</w:tbl>')) inner += '<w:p/>';
+        o += '<w:tc><w:tcPr>' + pr + '</w:tcPr>' + inner + '</w:tc>';
+      }
+      o += '</w:tr>';
+    });
+    return o + '</w:tbl><w:p/>';
+  };
+
+  function block(el, c) {
+    const tag = el.localName, al = alignOf(el), c2 = Object.assign({}, c, al ? { align: al } : {});
+    const kids = f => Array.from(el.childNodes).map(n => inline(n, f || {})).join('');
+    if (/^h[1-6]$/.test(tag)) return para(kids(), { style: 'Heading' + tag[1], align: c2.align });
+    if (tag === 'p') return para(kids(), ctxPara(c2));
+    if (tag === 'hr') return para('', { hr: true });
+    if (tag === 'pre') {
+      const text = el.textContent.replace(/\n$/, '');
+      return para(inline(document.createTextNode(text), { code: true, pre: true }), { style: 'Code' });
+    }
+    if (tag === 'ul' || tag === 'ol') return list(el, c2, 0, 0);
+    if (tag === 'table') return table(el, c2);
+    if (tag === 'blockquote') return flow(el, Object.assign({}, c2, { quote: true, indent: (c.indent || 0) + 420 }));
+    return flow(el, c2);
+  }
+
+  let content = flow(body, {}) || '<w:p/>';
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const document_ = head + '<w:document ' + W + '><w:body>' + content +
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+
+  const style = (id, name, pPr, rPr, extra) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/>' + (extra || '') + '<w:qFormat/><w:pPr>' + pPr + '</w:pPr><w:rPr>' + rPr + '</w:rPr></w:style>';
+  const sizes = [32, 28, 24, 22, 21, 21];
+  const styles = head + '<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="游ゴシック" w:cs="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr></w:rPrDefault>' +
+    '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+    sizes.map((sz, i) => style('Heading' + (i + 1), 'heading ' + (i + 1),
+      '<w:keepNext/>' + (i < 2 ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="C9D1E2"/></w:pBdr>' : '') + '<w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="' + i + '"/>',
+      '<w:b/><w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/>', '<w:next w:val="Normal"/>')).join('') +
+    style('Quote', 'Quote', '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="9DB2D9"/></w:pBdr><w:ind w:left="420"/>', '<w:color w:val="46506A"/>') +
+    style('Code', 'Code', '<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/><w:left w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/><w:bottom w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/><w:right w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/></w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="F4F6FA"/><w:spacing w:line="240" w:lineRule="auto"/>', '<w:sz w:val="19"/>') +
+    style('ListParagraph', 'List Paragraph', '<w:spacing w:after="40"/>', '') +
+    '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1769D6"/><w:u w:val="single"/></w:rPr></w:style></w:styles>';
+
+  const levels = ordered => Array.from({ length: 9 }, (_, l) => '<w:lvl w:ilvl="' + l + '"><w:start w:val="1"/><w:numFmt w:val="' + (ordered ? ['decimal', 'lowerLetter', 'lowerRoman'][l % 3] : 'bullet') + '"/><w:lvlText w:val="' +
+    (ordered ? '%' + (l + 1) + '.' : ['•', '◦', '▪'][l % 3]) + '"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="' + (420 * (l + 1)) + '" w:hanging="420"/></w:pPr></w:lvl>').join('');
+  const numbering = head + '<w:numbering ' + W + '><w:abstractNum w:abstractNumId="0">' + levels(false) + '</w:abstractNum><w:abstractNum w:abstractNumId="1">' + levels(true) + '</w:abstractNum>' +
+    '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>' +
+    nums.map((start, i) => '<w:num w:numId="' + (i + 2) + '"><w:abstractNumId w:val="1"/>' + Array.from({ length: 9 }, (_, l) => '<w:lvlOverride w:ilvl="' + l + '"><w:startOverride w:val="' + (l ? 1 : start) + '"/></w:lvlOverride>').join('') + '</w:num>').join('') + '</w:numbering>';
+
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+  const rels = list_ => head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + list_ + '</Relationships>';
+  const T = 'application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  const files = [
+    ['[Content_Types].xml', head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="' + T + 'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="' + T + 'styles+xml"/><Override PartName="/word/numbering.xml" ContentType="' + T + 'numbering+xml"/></Types>'],
+    ['_rels/.rels', rels('<Relationship Id="rId1" Type="' + R + 'officeDocument" Target="word/document.xml"/>')],
+    ['word/document.xml', document_],
+    ['word/styles.xml', styles],
+    ['word/numbering.xml', numbering],
+    ['word/_rels/document.xml.rels', rels('<Relationship Id="rId1" Type="' + R + 'styles" Target="styles.xml"/><Relationship Id="rId2" Type="' + R + 'numbering" Target="numbering.xml"/>' +
+      links.map((u, i) => '<Relationship Id="rLink' + (i + 1) + '" Type="' + R + 'hyperlink" Target="' + X(encodeURI(decodeURI(u.replace(/%(?![0-9a-f]{2})/gi, '%25')))) + '" TargetMode="External"/>').join(''))]
+  ];
+  return zipStore(files);
+}
+
+// 圧縮なしの ZIP（docx は ZIP 形式）
+function zipStore(files) {
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = table[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const enc = new TextEncoder(), parts = [], central = [];
+  const rec = (size, fields) => { const v = new DataView(new ArrayBuffer(size)); let o = 0; fields.forEach(([n, val]) => { if (n === 2) v.setUint16(o, val, true); else v.setUint32(o, val, true); o += n; }); return new Uint8Array(v.buffer); };
+  let offset = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), c = crc(d);
+    const local = rec(30, [[4, 0x04034b50], [2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]]);
+    parts.push(local, n, d);
+    central.push(rec(46, [[4, 0x02014b50], [2, 20], [2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0], [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]), n);
+    offset += local.length + n.length + d.length;
+  });
+  const size = central.reduce((a, b) => a + b.length, 0);
+  const end = rec(22, [[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0]]);
+  return new Blob([...parts, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+$('saveDocx').onclick = () => {
+  if (!hasText()) return;
+  try { download(makeDocx(resultHtml()), baseName() + '.docx'); }
+  catch (e) { $('msg').textContent = 'Word ファイルを作れませんでした: ' + e.message; }
+};
 async function readFile(f) {
   if (!f) return;
   if (!/\.(md|markdown|txt|html?)$/i.test(f.name) && !/^text\//.test(f.type)) { $('msg').textContent = '読み込めるのは、Markdown（.md）、HTML、テキストのファイルです。'; return; }
@@ -253,7 +495,7 @@ async function readFile(f) {
   else { try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder('shift_jis').decode(buf); } }
   const cur = md.value;
   if (cur.trim() && cur !== loadedText && !Object.values(SAMPLES).includes(cur) && !confirm('いま書いている内容は、読み込むファイルに置きかわります。よろしいですか？')) return;
-  md.value = text.replace(/\r\n?/g, '\n'); loadedText = md.value; loaded = '「' + f.name + '」を読み込みました。';
+  md.value = text.replace(/\r\n?/g, '\n'); loadedText = md.value; loaded = '「' + f.name + '」を読み込みました。'; fileName = f.name;
   update(); md.scrollTop = 0; out.scrollTop = 0;
 }
 $('open').onclick = () => $('file').click();
@@ -270,11 +512,11 @@ window.addEventListener('drop', e => {
   e.preventDefault(); depth = 0; leftBox.classList.remove('drag');
   if (leftBox.contains(e.target)) readFile(e.dataTransfer.files[0]);
 });
-$('clear').onclick = () => { loaded = ''; md.value = ''; update(); md.focus(); };
+$('clear').onclick = () => { loaded = ''; fileName = ''; md.value = ''; update(); md.focus(); };
 md.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); md.setRangeText('  ', md.selectionStart, md.selectionEnd, 'end'); update(); } });
 Object.keys(SAMPLES).forEach(k => {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = k;
-  b.onclick = () => { loaded = ''; md.value = SAMPLES[k]; update(); md.focus(); };
+  b.onclick = () => { loaded = ''; fileName = ''; md.value = SAMPLES[k]; update(); md.focus(); };
   $('chips').appendChild(b);
 });
 let init = ''; try { init = localStorage.getItem('lab-md') || ''; } catch (e) {}
