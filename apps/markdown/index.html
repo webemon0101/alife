@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="ハムズワーカーズ著『就活生がAIを武器にする本 第1弾 Markdown入門』の練習サイト。左に書くと、右にすぐ見た目が出ます。ブラウザの中だけで動きます。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220">
+<title>Markdown 体験</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root { --bg:#0d1220; --panel:#161d2f; --line:#2a3550; --text:#e8ecf7; --muted:#8f9ac0; --accent:#7be0a4; --paper:#fff; --ink:#1d2433; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, "Yu Gothic", "Hiragino Sans", sans-serif; padding: 16px; max-width: 1200px; margin: 0 auto; }
+  a.back { color: var(--accent); font-size: 13px; text-decoration: none; }
+  h1 { margin: 8px 0 4px; font-size: clamp(20px, 5vw, 28px); }
+  .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chips button, .tabs button, .tools button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+  .chips button:hover, .tools button:hover { border-color: var(--accent); }
+  .tabs button.on { background: var(--accent); color: #0b2a1a; border-color: var(--accent); font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .box > .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; }
+  textarea { width: 100%; height: min(70vh, 640px); min-height: 280px; resize: vertical; border: 0; outline: 0; padding: 14px; background: #0f1524; color: #e8ecf7;
+    font: 15px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; tab-size: 2; }
+  #out { height: min(70vh, 640px); min-height: 280px; overflow: auto; padding: 18px 22px; background: var(--paper); color: var(--ink); line-height: 1.8; font-size: 15px; overflow-wrap: anywhere; }
+  #src { display: none; height: min(70vh, 640px); min-height: 280px; overflow: auto; margin: 0; padding: 14px; background: #0f1524; color: #bfe9cf; font: 13px/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #out h1, #out h2, #out h3, #out h4, #out h5, #out h6 { line-height: 1.35; margin: 1.1em 0 .5em; }
+  #out h1 { font-size: 1.7em; border-bottom: 2px solid #d8deea; padding-bottom: .2em; margin-top: 0; }
+  #out h2 { font-size: 1.4em; border-bottom: 1px solid #e3e8f1; padding-bottom: .15em; }
+  #out h3 { font-size: 1.2em; }
+  #out p { margin: .7em 0; }
+  #out ul, #out ol { margin: .6em 0; padding-left: 1.6em; }
+  #out li.task { list-style: none; margin-left: -1.3em; }
+  #out blockquote { margin: .8em 0; padding: .1em 1em; border-left: 4px solid #9db2d9; background: #f2f5fb; color: #46506a; }
+  #out code { background: #eef1f7; padding: .1em .35em; border-radius: 4px; font: .9em ui-monospace, Consolas, monospace; }
+  #out pre { background: #1d2433; color: #eaf0ff; padding: 12px 14px; border-radius: 8px; overflow: auto; }
+  #out pre code { background: none; padding: 0; color: inherit; }
+  #out table { border-collapse: collapse; margin: .8em 0; }
+  #out th, #out td { border: 1px solid #c9d1e2; padding: 6px 12px; }
+  #out th { background: #eef2fa; }
+  #out hr { border: 0; border-top: 2px solid #d8deea; margin: 1.4em 0; }
+  #out img { max-width: 100%; }
+  #out a { color: #1769d6; }
+  .hint { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; }
+  .box.drag { outline: 3px dashed var(--accent); outline-offset: -3px; }
+  .box.drag textarea { background: #14263a; }
+  .msg { padding: 6px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+  .msg:empty { display: none; }
+  .box > .hd { flex-wrap: wrap; }
+  #printSrc { display: none; }
+  @media print {
+    body.print-src .cols { display: none !important; }
+    body.print-src #printSrc { display: block; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #000; font: 11pt/1.7 ui-monospace, "BIZ UDGothic", "MS Gothic", monospace; }
+    @page { margin: 15mm; }
+    body { background: #fff; color: #000; padding: 0; max-width: none; }
+    .back, body > h1, .lead, .chips, .hint, .cols > .box:first-child, .msg, .box > .hd, #src { display: none !important; }
+    .cols { display: block; }
+    .box { display: block; background: none; border: 0; overflow: visible; }
+    #out { display: block !important; height: auto; min-height: 0; overflow: visible; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #out pre { background: #f4f6fa; color: #1d2433; border: 1px solid #c9d1e2; white-space: pre-wrap; overflow: visible; }
+    #out h1, #out h2, #out h3, #out h4, #out h5, #out h6 { break-after: avoid; }
+    #out pre, #out tr, #out img, #out blockquote { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<h1>Markdown 体験</h1>
+<p class="lead">ハムズワーカーズ著『就活生がAIを武器にする本 第1弾 Markdown入門』の練習サイトです。左の欄に書くと、右にどう見えるかがすぐ出ます。下の見本を押すと、その書き方の例が入ります（書いていた内容は置きかわるので、必要なら先にコピーしてください）。</p>
+<p class="lead"><b>AI と使うとき：</b>AI の回答の下にある「コピー」ボタンで写してから「📋 AIの回答を貼る」を押すと、見やすく表示されます。右の「🖨 印刷」で PDF にも保存できます。ここで書いた指示は「📄 コピー」で AI の入力欄に貼れます。</p>
+<div class="chips" id="chips"></div>
+
+<div class="cols">
+  <div class="box">
+    <div class="hd"><span>書く（Markdown）</span><span class="tools"><button id="paste" type="button" title="コピーしておいた AI の回答を、この欄に貼りつけます">📋 AIの回答を貼る</button><button id="copy" type="button" title="書いた内容をコピーします。AI の入力欄に貼って送れます">📄 コピー</button><button id="open" type="button" title="Markdown / HTML / テキストのファイルを読み込みます">📂 開く</button><button id="clear" type="button">全部消す</button><button id="printMd" type="button" title="書いた文章を、Markdown の記号のまま印刷します">🖨 記号のまま印刷</button><button id="saveMd" type="button" title="書いた内容を .md ファイルとして保存します">💾 .md 保存</button></span></div>
+    <input type="file" id="file" accept=".md,.markdown,.txt,.html,.htm,text/markdown,text/plain,text/html" hidden>
+    <textarea id="md" spellcheck="false" aria-label="Markdown を入力" placeholder="ここに書きます。ファイルをドロップしても読み込めます。"></textarea>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+  <div class="box">
+    <div class="hd"><span>結果</span>
+      <span class="tabs"><button type="button" id="tPrev" class="on">見た目</button><button type="button" id="tSrc">HTML</button><button type="button" id="print" title="結果の見た目を印刷します（PDF保存もできます）">🖨 印刷</button></span>
+      <span class="tools"><button type="button" id="saveDocx" title="結果を Word 文書として保存します">📝 Word 保存</button><button type="button" id="saveHtml" title="結果を Web ページ（HTML）として保存します">🌐 HTML 保存</button></span>
+    </div>
+    <div id="out" aria-live="polite"></div>
+    <pre id="src"></pre>
+  </div>
+</div>
+<pre id="printSrc"></pre>
+<p class="hint">ブラウザの中だけで動きます。書いた内容は送信されません（この端末のブラウザに自動で保存します）。<br><b>大学などの共有のパソコンで使ったときは、終わったら「全部消す」を押してください。</b></p>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const md = $('md'), out = $('out'), src = $('src');
+
+const SAMPLES = {
+  '見出し': '# ESの下書き\n\n## 自己PR\n\n### 強み\n\n## 志望動機\n\n「#」の数が増えるほど、見出しは小さくなります。\n「#」のあとには半角スペースを入れます。\n',
+  '強調': '私の強みは、**作業の手順を整理できること**です。\n\nかぎかっこは、内側を囲むと確実です：「**手順の整理**」\n\nほかに、*斜体*、~~取り消し線~~、`コード` も使えます。\n',
+  'リスト': '- 長所\n  - 作業の手順を整理できる\n- 短所\n  - 人に頼むのが遅くなる\n\n1. 募集要項で締切と提出方法を確認する\n2. ESの下書きを書く\n3. 下書きを読み直す\n4. 指定された方法で提出する\n\n- [x] 指定の文字数を確認する\n- [ ] 誤字を見直す\n',
+  'リンク・画像': '[練習用のリンク](https://example.com/)\n\n画像は先頭に「!」を付けます:\n\n![代わりの文字](https://example.com/sample.png)\n',
+  '引用': '> 手順を整理した経験を教えてください。\n\nアルバイト先で、新人が閉店作業を見返せるよう、作業の順番を紙に書きました。\n\n引用のあとに空行を置くと、自分の答えが引用に入りません。\n',
+  'コード': '次の自己PRを読んで、分かりにくい箇所を教えてください。\n\n```\n# 自己PR\n\n私は作業の手順を整理することが得意です。\nアルバイト先で、閉店作業の順番を紙にまとめました。\n```\n\nバッククォート3つで囲んだ中は、記号も改行もそのまま表示されます。\n',
+  '表': '| 会社 | 事業 | 確認 | 質問の数 |\n| :--- | :--- | :---: | ---: |\n| サンプル商事 | 食品卸 | 済 | 2 |\n| サンプル物流 | 倉庫管理 | 未 | 1 |\n\n2行目の「:」で、文字の寄せ方を決められます。表の前には空行を入れます。\n',
+  '区切り線': '上の段落\n\n---\n\n下の段落\n\n「---」だけの行が、横線になります。\n',
+  'AIへの指示': '## 役割\n就職面接の面接官になってください。\n\n## お願い\n下の「材料」のガクチカを読んで、面接で聞かれそうな深掘り質問を5つ考えてください。\n\n## 条件\n- 質問は1文で短く\n- 答えにくい質問を1つ混ぜる\n- 材料にない出来事や成果は、事実として扱わない\n\n## 出力の形\n| No. | 質問 | ねらい |\n|---|---|---|\n\n## 材料\n> ゼミのグループ発表で、資料作りが一人に集中していました。\n> 作業を洗い出して分担を見直し、全員で準備を進められるようにしました。\n\n---\n\n「役割・お願い・条件・出力の形・材料」の見出しで分けると、AI が指示を取り違えにくくなります。\n「📄 コピー」で写して、AI の入力欄に貼ってみてください（材料は架空の例です）。\n',
+  '全部のせ': '# Markdown とは\n\n**Markdown** は、記号で見出しや箇条書きを書く書き方です。\n\n## できること\n\n- 見出し\n- *強調* と **太字**\n- [リンク](https://example.com/)\n\n> AI の回答も、じつは Markdown で書かれています。\n\n```\n## 役割\n面接官になってください。\n```\n\n| 記号 | 意味 |\n|---|---|\n| `#` | 見出し |\n| `-` | 箇条書き |\n'
+};
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const safeUrl = u => /^(https?:|mailto:|#|\/|\.\/|\.\.\/|data:image\/)/i.test(u.trim()) ? u.trim() : '#';
+const NUL = String.fromCharCode(0);
+
+function inline(s) {
+  const codes = [];
+  // エスケープした記号とコード内の文字は、装飾の処理から外す。
+  s = s.replace(/\\([!-/:-@\[-`{-~])|(`+)([\s\S]*?[^`])\2(?!`)/g, (_, literal, fence, code) => {
+    codes.push(fence ? '<code>' + esc(code.trim()) + '</code>' : esc(literal));
+    return NUL + (codes.length - 1) + NUL;
+  });
+  s = s.replace(/<(https?:\/\/[^\s<>]+)>/g, (_, u) => { codes.push('<a href="' + esc(u) + '">' + esc(u) + '</a>'); return NUL + (codes.length - 1) + NUL; });
+  s = s.replace(/<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>|<!--[\s\S]*?-->/g, t => { codes.push(t); return NUL + (codes.length - 1) + NUL; });
+  s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, a, u, t) => '<img src="' + esc(safeUrl(u.replace(/&amp;/g, '&'))) + '" alt="' + a + '"' + (t ? ' title="' + t + '"' : '') + '>');
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, a, u, t) => '<a href="' + esc(safeUrl(u.replace(/&amp;/g, '&'))) + '" target="_blank" rel="noopener noreferrer">' + a + '</a>');
+  s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>')
+       .replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>').replace(/(^|[\s(])_([^_]+)_(?=$|[\s).,!?])/g, '$1<em>$2</em>').replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  s = s.replace(/(^|[^"=>])(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+  return s.split(NUL).map((p, k) => (k % 2 ? codes[+p] : p)).join('');
+}
+
+const BLOCK = /^\s*<(?:!--|!doctype|\/?(?:address|article|aside|blockquote|body|caption|center|col|colgroup|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|head|header|hr|html|li|main|meta|link|nav|ol|p|pre|script|section|style|summary|table|tbody|td|tfoot|th|thead|title|tr|ul|iframe)(?=[\s\/>]|$))/i;
+
+/* 危ないもの（スクリプトやイベント属性など）を取り除いてから表示する */
+const DROP = /^(script|style|iframe|frame|frameset|object|embed|applet|form|input|button|select|textarea|meta|link|base|title|head|svg|math|template|noscript|audio|video|source)$/;
+const KEEP = /^(a|abbr|address|article|aside|b|bdi|bdo|big|blockquote|br|caption|center|cite|code|col|colgroup|dd|del|details|dfn|div|dl|dt|em|figcaption|figure|font|footer|h[1-6]|header|hr|i|img|ins|kbd|li|main|mark|nav|ol|p|pre|q|rp|rt|ruby|s|samp|section|small|span|strike|strong|sub|summary|sup|table|tbody|td|tfoot|th|thead|time|tr|tt|u|ul|var|wbr)$/;
+const ATTR = /^(align|valign|colspan|rowspan|width|height|alt|title|href|src|open|start|reversed|color|size|face|bgcolor|border|cellpadding|cellspacing|lang|dir|style|class)$/;
+const CSSOK = /^(color|background-color|text-align|text-decoration[a-z-]*|text-indent|font(-size|-weight|-style|-family)?|line-height|letter-spacing|vertical-align|white-space[a-z-]*|width|height|max-width|min-width|margin(-top|-right|-bottom|-left)?|padding(-top|-right|-bottom|-left)?|border(-[a-z]+)*|list-style(-type)?|float|clear|display)$/;
+let removed = 0;
+function sanitize(html) {
+  removed = 0;
+  const doc = new DOMParser().parseFromString('<!doctype html><body>' + html, 'text/html');
+  const walk = node => {
+    Array.from(node.childNodes).forEach(c => {
+      if (c.nodeType === 8) { c.remove(); return; }
+      if (c.nodeType !== 1) return;
+      const tag = c.localName;
+      if (DROP.test(tag)) {
+        if (tag === 'input' && c.type === 'checkbox') { c.replaceWith(c.checked ? '☑' : '☐'); return; }
+        if (!/^(meta|title|head|style|link|base)$/.test(tag)) removed++;
+        c.remove(); return;
+      }
+      walk(c);
+      if (!KEEP.test(tag)) { c.replaceWith(...c.childNodes); return; }
+      Array.from(c.attributes).forEach(a => {
+        const n = a.name.toLowerCase();
+        if (!ATTR.test(n)) { if (n.startsWith('on')) removed++; c.removeAttribute(a.name); return; }
+        // javascript: などは無効化（相対パス、http(s)、mailto は残す）
+        if (n === 'href' || n === 'src') {
+          const v = a.value.replace(/[\u0000-\u0020]/g, '');
+          if (/^[a-z][a-z0-9+.-]*:/i.test(v) && !/^(https?:|mailto:|tel:|data:image\/)/i.test(v)) { removed++; c.setAttribute(a.name, '#'); }
+        }
+        if (n === 'class' && !/^(task|lang-[\w+-]+)$/.test(a.value)) c.removeAttribute(a.name);
+        if (n === 'style') {
+          const st = Array.from(c.style).filter(k => CSSOK.test(k) && !/url\(|expression/i.test(c.style.getPropertyValue(k))).map(k => k + ':' + c.style.getPropertyValue(k));
+          if (st.length) c.setAttribute('style', st.join(';')); else c.removeAttribute('style');
+        }
+      });
+      if (tag === 'a' && c.hasAttribute('href')) { c.setAttribute('target', '_blank'); c.setAttribute('rel', 'noopener noreferrer'); }
+    });
+  };
+  walk(doc.body);
+  return doc.body.innerHTML.trim();
+}
+
+function render(text) {
+  const L = text.replace(/\r\n?/g, '\n').split('\n'), o = [];
+  let i = 0;
+  const isBlank = l => /^\s*$/.test(l);
+  const isHr = l => /^\s*([-*_])(\s*\1){2,}\s*$/.test(l);
+  const isLi = l => /^\s*([-*+]|\d+[.)])\s/.test(l);
+  const startsBlock = l => BLOCK.test(l) || /^(#{1,6})\s/.test(l) || /^\s*(```|~~~)/.test(l) || /^\s*>/.test(l) || isLi(l) || isHr(l);
+  while (i < L.length) {
+    const l = L[i];
+    if (isBlank(l)) { i++; continue; }
+    let m;
+    if (BLOCK.test(l)) {
+      // HTML のかたまりは、そのまま通す（空行まで。script・style・pre・コメントは閉じるまで）
+      m = l.match(/^\s*<(script|style|pre)\b/i);
+      const buf = [], end = m ? new RegExp('</' + m[1] + '\\s*>', 'i') : /^\s*<!--/.test(l) ? /-->/ : null;
+      if (end) { while (i < L.length) { buf.push(L[i]); if (end.test(L[i++])) break; } }
+      else { while (i < L.length && !isBlank(L[i])) buf.push(L[i++]); }
+      o.push(buf.join('\n')); continue;
+    }
+    if ((m = l.match(/^\s*(```|~~~)\s*([\w+-]*)/))) {
+      const fence = m[1], buf = []; i++;
+      while (i < L.length && !L[i].trim().startsWith(fence)) buf.push(L[i++]);
+      i++; o.push('<pre><code' + (m[2] ? ' class="lang-' + esc(m[2]) + '"' : '') + '>' + esc(buf.join('\n')) + '</code></pre>'); continue;
+    }
+    if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { o.push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'); i++; continue; }
+    if (isHr(l)) { o.push('<hr>'); i++; continue; }
+    if (/^\s*>/.test(l)) {
+      const buf = []; while (i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ''));
+      o.push('<blockquote>' + render(buf.join('\n')) + '</blockquote>'); continue;
+    }
+    if (l.includes('|') && i + 1 < L.length && L[i + 1].includes('-') && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(L[i + 1])) {
+      const cells = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      const al = cells(L[i + 1]).map(c => c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : c.startsWith(':') ? 'left' : '');
+      const st = k => al[k] ? ' style="text-align:' + al[k] + '"' : '';
+      let h = '<table><thead><tr>' + cells(l).map((c, k) => '<th' + st(k) + '>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>';
+      i += 2;
+      while (i < L.length && !isBlank(L[i]) && L[i].includes('|')) { h += '<tr>' + cells(L[i]).map((c, k) => '<td' + st(k) + '>' + inline(c) + '</td>').join('') + '</tr>'; i++; }
+      o.push(h + '</tbody></table>'); continue;
+    }
+    if (isLi(l)) {
+      const items = [];
+      while (i < L.length && !isBlank(L[i]) && isLi(L[i])) {
+        const mm = L[i].match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/); items.push({ d: mm[1].replace(/\t/g, '  ').length, ol: /\d/.test(mm[2]), n: parseInt(mm[2], 10) || 1, t: mm[3] }); i++;
+      }
+      const build = (from, depth) => {
+        // AI の回答は番号つきリストの間に空行が入りがち。番号を 1 に戻さず、書いた番号から続ける
+        let h = items[from].ol ? '<ol' + (items[from].n !== 1 ? ' start="' + items[from].n + '"' : '') + '>' : '<ul>', k = from;
+        const tag = items[from].ol ? 'ol' : 'ul';
+        while (k < items.length && items[k].d >= depth) {
+          if (items[k].d > depth) { const r = build(k, items[k].d); h = h.replace(/<\/li>$/, '') + r.h + '</li>'; k = r.k; continue; }
+          let t = items[k].t, cls = '';
+          const tk = t.match(/^\[([ xX])\]\s+(.*)$/); if (tk) { t = (/x/i.test(tk[1]) ? '☑ ' : '☐ ') + tk[2]; cls = ' class="task"'; }
+          h += '<li' + cls + '>' + inline(t) + '</li>'; k++;
+        }
+        return { h: h + '</' + tag + '>', k };
+      };
+      let k = 0; while (k < items.length) { const r = build(k, items[k].d); o.push(r.h); k = r.k; }
+      continue;
+    }
+    const buf = [l]; i++;
+    while (i < L.length && !isBlank(L[i]) && !startsBlock(L[i])) buf.push(L[i++]);
+    o.push('<p>' + buf.map(x => inline(x.trim())).join('<br>') + '</p>');
+  }
+  return o.join('\n');
+}
+
+let loaded = '', loadedText = null, fileName = '';
+function update() {
+  let h; try { h = sanitize(/^\s*(<!doctype html|<html[\s>])/i.test(md.value) ? md.value : render(md.value)); } catch (e) { h = '<p>表示できませんでした: ' + esc(String(e)) + '</p>'; }
+  out.innerHTML = h || '<p style="color:#8a93a8">ここに結果が出ます。</p>';
+  src.textContent = h;
+  $('msg').textContent = [loaded, removed ? '安全のため、スクリプトなど ' + removed + ' 件は表示していません。' : ''].filter(Boolean).join(' ');
+  try { localStorage.setItem('lab-md', md.value); } catch (e) {}
+}
+md.addEventListener('input', update);
+$('tPrev').onclick = () => { out.style.display = ''; src.style.display = 'none'; $('tPrev').classList.add('on'); $('tSrc').classList.remove('on'); };
+$('tSrc').onclick = () => { out.style.display = 'none'; src.style.display = 'block'; $('tSrc').classList.add('on'); $('tPrev').classList.remove('on'); };
+$('print').onclick = () => window.print();
+
+/* ---------- 保存（.md / HTML / Word）と、本文の印刷 ---------- */
+function baseName() {
+  const h = out.querySelector('h1, h2, h3');
+  const n = (fileName.replace(/\.[^.]+$/, '') || (h ? h.textContent : '') || 'markdown').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '_').trim();
+  return n.slice(0, 60) || 'markdown';
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  $('msg').textContent = '「' + name + '」を保存しました（ダウンロード先を確認してください）。';
+}
+const hasText = () => { if (md.value.trim()) return true; $('msg').textContent = '内容がありません。先に何か書いてください。'; return false; };
+const resultHtml = () => sanitize(/^\s*(<!doctype html|<html[\s>])/i.test(md.value) ? md.value : render(md.value));
+
+$('saveMd').onclick = () => { if (hasText()) download(new Blob([md.value], { type: 'text/markdown;charset=utf-8' }), baseName() + '.md'); };
+
+$('printMd').onclick = () => {
+  if (!hasText()) return;
+  $('printSrc').textContent = md.value;
+  document.body.classList.add('print-src');
+  const done = () => { document.body.classList.remove('print-src'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+};
+
+$('saveHtml').onclick = () => {
+  if (!hasText()) return;
+  const css = 'body{max-width:760px;margin:2em auto;padding:0 16px;font-family:system-ui,"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.8;color:#1d2433}' +
+    'h1,h2{border-bottom:1px solid #d8deea;padding-bottom:.2em}h1,h2,h3,h4{line-height:1.35}blockquote{margin:.8em 0;padding:.1em 1em;border-left:4px solid #9db2d9;background:#f2f5fb}' +
+    'code{background:#eef1f7;padding:.1em .35em;border-radius:4px}pre{background:#f4f6fa;border:1px solid #c9d1e2;padding:12px 14px;border-radius:8px;white-space:pre-wrap}pre code{background:none;padding:0}' +
+    'table{border-collapse:collapse}th,td{border:1px solid #c9d1e2;padding:6px 12px}th{background:#eef2fa}img{max-width:100%}li.task{list-style:none;margin-left:-1.3em}';
+  const doc = '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(baseName()) +
+    '</title>\n<style>' + css + '</style>\n</head>\n<body>\n' + resultHtml() + '\n</body>\n</html>\n';
+  download(new Blob([doc], { type: 'text/html;charset=utf-8' }), baseName() + '.html');
+};
+
+/* ----- Word（.docx）: 外部ライブラリを使わず、ここで組み立てる ----- */
+function makeDocx(html) {
+  const body = new DOMParser().parseFromString('<!doctype html><body>' + html, 'text/html').body;
+  const X = t => String(t).replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ud800-\udfff\ue000-\ufffd]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const links = [], nums = [];
+  const BLOCKS = /^(address|article|aside|blockquote|center|dd|details|dl|dt|div|figure|figcaption|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|ul)$/;
+  const isBlock = n => n.nodeType === 1 && BLOCKS.test(n.localName);
+  const alignOf = el => { const a = (el.style && el.style.textAlign) || el.getAttribute('align') || (el.localName === 'center' ? 'center' : ''); return /^(center|right|left)$/i.test(a) ? a.toLowerCase() : ''; };
+
+  const run = (text, f) => {
+    const pr = (f.link ? '<w:rStyle w:val="Hyperlink"/>' : '') + (f.code ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>' : '') +
+      (f.b ? '<w:b/>' : '') + (f.i ? '<w:i/>' : '') + (f.s ? '<w:strike/>' : '') + (f.u ? '<w:u w:val="single"/>' : '') +
+      (f.code && !f.pre ? '<w:shd w:val="clear" w:color="auto" w:fill="EEF1F7"/>' : '') + (f.va ? '<w:vertAlign w:val="' + f.va + '"/>' : '');
+    return '<w:r>' + (pr ? '<w:rPr>' + pr + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + X(text) + '</w:t></w:r>';
+  };
+  const inline = (n, f) => {
+    if (n.nodeType === 3) {
+      if (f.pre) return n.nodeValue.split('\n').map((t, i) => (i ? '<w:r><w:br/></w:r>' : '') + (t ? run(t.replace(/\t/g, '    '), f) : '')).join('');
+      const t = n.nodeValue.replace(/[ \t\r\n]+/g, ' ');
+      return t ? run(t, f) : '';
+    }
+    if (n.nodeType !== 1) return '';
+    const tag = n.localName;
+    if (tag === 'br') return '<w:r><w:br/></w:r>';
+    if (tag === 'img') return run('［画像: ' + (n.getAttribute('alt') || n.getAttribute('src') || '') + '］', Object.assign({}, f, { i: true }));
+    const g = Object.assign({}, f);
+    if (/^(strong|b|th)$/.test(tag)) g.b = true;
+    if (/^(em|i|cite|dfn)$/.test(tag)) g.i = true;
+    if (/^(del|s|strike)$/.test(tag)) g.s = true;
+    if (/^(u|ins)$/.test(tag)) g.u = true;
+    if (/^(code|kbd|samp|tt)$/.test(tag)) g.code = true;
+    if (tag === 'sup') g.va = 'superscript';
+    if (tag === 'sub') g.va = 'subscript';
+    const href = tag === 'a' ? n.getAttribute('href') || '' : '';
+    if (/^(https?:|mailto:)/i.test(href)) {
+      links.push(href); g.link = true;
+      return '<w:hyperlink r:id="rLink' + links.length + '">' + Array.from(n.childNodes).map(c => inline(c, g)).join('') + '</w:hyperlink>';
+    }
+    return Array.from(n.childNodes).map(c => inline(c, g)).join('');
+  };
+  const para = (runs, o) => {
+    const pr = (o.style ? '<w:pStyle w:val="' + o.style + '"/>' : '') + (o.num ? '<w:numPr><w:ilvl w:val="' + o.num.lvl + '"/><w:numId w:val="' + o.num.id + '"/></w:numPr>' : '') +
+      (o.hr ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="B7C0D4"/></w:pBdr>' : '') +
+      (o.indent ? '<w:ind w:left="' + o.indent + '"/>' : '') + (o.align ? '<w:jc w:val="' + o.align + '"/>' : '');
+    return '<w:p>' + (pr ? '<w:pPr>' + pr + '</w:pPr>' : '') + runs + '</w:p>';
+  };
+  const ctxPara = (c, extra) => Object.assign({ style: c.quote ? 'Quote' : '', align: c.align, indent: c.indent }, extra || {});
+
+  // 子ノードを順に見て、文章はまとめて段落にし、ブロックはそれぞれ変換する
+  const flow = (node, c, f) => {
+    let o = '', buf = [];
+    const flush = () => {
+      if (buf.some(n => n.nodeType === 1 || n.nodeValue.trim())) o += para(buf.map(n => inline(n, f || {})).join(''), ctxPara(c));
+      buf = [];
+    };
+    Array.from(node.childNodes).forEach(n => { if (isBlock(n)) { flush(); o += block(n, c); } else buf.push(n); });
+    flush();
+    return o;
+  };
+
+  const list = (el, c, lvl, numId) => {
+    const ordered = el.localName === 'ol';
+    let id = numId;
+    if (!ordered) id = 1;
+    else { nums.push(parseInt(el.getAttribute('start'), 10) || 1); id = nums.length + 1; }
+    let o = '';
+    Array.from(el.children).filter(li => li.localName === 'li').forEach(li => {
+      const inl = [], subs = [];
+      Array.from(li.childNodes).forEach(n => {
+        if (n.nodeType === 1 && /^(ul|ol)$/.test(n.localName)) subs.push(n);
+        else if (n.nodeType === 1 && n.localName === 'p') inl.push(...n.childNodes);
+        else inl.push(n);
+      });
+      const task = li.classList.contains('task');
+      o += para(inl.map(n => inline(n, {})).join(''), task
+        ? { indent: 420 * (lvl + 1) }
+        : { style: 'ListParagraph', num: { lvl: Math.min(lvl, 8), id } });
+      subs.forEach(s => { o += list(s, c, lvl + 1, id); });
+    });
+    return o;
+  };
+
+  const table = (el, c) => {
+    const rows = Array.from(el.querySelectorAll('tr')).filter(tr => tr.closest('table') === el);
+    if (!rows.length) return '';
+    const grid = [];
+    rows.forEach((tr, y) => {
+      grid[y] = grid[y] || [];
+      let x = 0;
+      Array.from(tr.children).filter(td => /^(td|th)$/.test(td.localName)).forEach(td => {
+        while (grid[y][x]) x++;
+        const cs = Math.max(1, Math.min(50, td.colSpan || 1)), rs = Math.max(1, Math.min(rows.length - y, td.rowSpan || 1));
+        for (let dy = 0; dy < rs; dy++) { grid[y + dy] = grid[y + dy] || []; for (let dx = 0; dx < cs; dx++) grid[y + dy][x + dx] = { td, first: dy === 0 && dx === 0, lead: dx === 0, cs, rs }; }
+        x += cs;
+      });
+    });
+    const cols = Math.max(1, ...grid.map(r => r.length)), w = Math.floor(9638 / cols);
+    const edge = n => '<w:' + n + ' w:val="single" w:sz="4" w:space="0" w:color="A9B4C9"/>';
+    let o = '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(edge).join('') +
+      '</w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + ('<w:gridCol w:w="' + w + '"/>').repeat(cols) + '</w:tblGrid>';
+    grid.forEach(row => {
+      o += '<w:tr>';
+      for (let x = 0; x < cols; x++) {
+        const g = row[x];
+        if (!g) { o += '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/></w:tcPr><w:p/></w:tc>'; continue; }
+        if (!g.lead) continue;
+        const th = g.td.localName === 'th';
+        const pr = '<w:tcW w:w="' + (w * g.cs) + '" w:type="dxa"/>' + (g.cs > 1 ? '<w:gridSpan w:val="' + g.cs + '"/>' : '') +
+          (g.rs > 1 ? '<w:vMerge' + (g.first ? ' w:val="restart"' : '') + '/>' : '') + (th ? '<w:shd w:val="clear" w:color="auto" w:fill="EEF2FA"/>' : '');
+        let inner = g.first ? flow(g.td, { align: alignOf(g.td) || c.align }, th ? { b: true } : {}) : '';
+        if (!inner || inner.endsWith('</w:tbl>')) inner += '<w:p/>';
+        o += '<w:tc><w:tcPr>' + pr + '</w:tcPr>' + inner + '</w:tc>';
+      }
+      o += '</w:tr>';
+    });
+    return o + '</w:tbl><w:p/>';
+  };
+
+  function block(el, c) {
+    const tag = el.localName, al = alignOf(el), c2 = Object.assign({}, c, al ? { align: al } : {});
+    const kids = f => Array.from(el.childNodes).map(n => inline(n, f || {})).join('');
+    if (/^h[1-6]$/.test(tag)) return para(kids(), { style: 'Heading' + tag[1], align: c2.align });
+    if (tag === 'p') return para(kids(), ctxPara(c2));
+    if (tag === 'hr') return para('', { hr: true });
+    if (tag === 'pre') {
+      const text = el.textContent.replace(/\n$/, '');
+      return para(inline(document.createTextNode(text), { code: true, pre: true }), { style: 'Code' });
+    }
+    if (tag === 'ul' || tag === 'ol') return list(el, c2, 0, 0);
+    if (tag === 'table') return table(el, c2);
+    if (tag === 'blockquote') return flow(el, Object.assign({}, c2, { quote: true, indent: (c.indent || 0) + 420 }));
+    return flow(el, c2);
+  }
+
+  let content = flow(body, {}) || '<w:p/>';
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const document_ = head + '<w:document ' + W + '><w:body>' + content +
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+
+  const style = (id, name, pPr, rPr, extra) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/>' + (extra || '') + '<w:qFormat/><w:pPr>' + pPr + '</w:pPr><w:rPr>' + rPr + '</w:rPr></w:style>';
+  const sizes = [32, 28, 24, 22, 21, 21];
+  const styles = head + '<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="游ゴシック" w:cs="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr></w:rPrDefault>' +
+    '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+    sizes.map((sz, i) => style('Heading' + (i + 1), 'heading ' + (i + 1),
+      '<w:keepNext/>' + (i < 2 ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="C9D1E2"/></w:pBdr>' : '') + '<w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="' + i + '"/>',
+      '<w:b/><w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/>', '<w:next w:val="Normal"/>')).join('') +
+    style('Quote', 'Quote', '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="9DB2D9"/></w:pBdr><w:ind w:left="420"/>', '<w:color w:val="46506A"/>') +
+    style('Code', 'Code', '<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/><w:left w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/><w:bottom w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/><w:right w:val="single" w:sz="4" w:space="4" w:color="C9D1E2"/></w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="F4F6FA"/><w:spacing w:line="240" w:lineRule="auto"/>', '<w:sz w:val="19"/>') +
+    style('ListParagraph', 'List Paragraph', '<w:spacing w:after="40"/>', '') +
+    '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1769D6"/><w:u w:val="single"/></w:rPr></w:style></w:styles>';
+
+  const levels = ordered => Array.from({ length: 9 }, (_, l) => '<w:lvl w:ilvl="' + l + '"><w:start w:val="1"/><w:numFmt w:val="' + (ordered ? ['decimal', 'lowerLetter', 'lowerRoman'][l % 3] : 'bullet') + '"/><w:lvlText w:val="' +
+    (ordered ? '%' + (l + 1) + '.' : ['•', '◦', '▪'][l % 3]) + '"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="' + (420 * (l + 1)) + '" w:hanging="420"/></w:pPr></w:lvl>').join('');
+  const numbering = head + '<w:numbering ' + W + '><w:abstractNum w:abstractNumId="0">' + levels(false) + '</w:abstractNum><w:abstractNum w:abstractNumId="1">' + levels(true) + '</w:abstractNum>' +
+    '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>' +
+    nums.map((start, i) => '<w:num w:numId="' + (i + 2) + '"><w:abstractNumId w:val="1"/>' + Array.from({ length: 9 }, (_, l) => '<w:lvlOverride w:ilvl="' + l + '"><w:startOverride w:val="' + (l ? 1 : start) + '"/></w:lvlOverride>').join('') + '</w:num>').join('') + '</w:numbering>';
+
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+  const rels = list_ => head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + list_ + '</Relationships>';
+  const T = 'application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  const files = [
+    ['[Content_Types].xml', head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="' + T + 'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="' + T + 'styles+xml"/><Override PartName="/word/numbering.xml" ContentType="' + T + 'numbering+xml"/></Types>'],
+    ['_rels/.rels', rels('<Relationship Id="rId1" Type="' + R + 'officeDocument" Target="word/document.xml"/>')],
+    ['word/document.xml', document_],
+    ['word/styles.xml', styles],
+    ['word/numbering.xml', numbering],
+    ['word/_rels/document.xml.rels', rels('<Relationship Id="rId1" Type="' + R + 'styles" Target="styles.xml"/><Relationship Id="rId2" Type="' + R + 'numbering" Target="numbering.xml"/>' +
+      links.map((u, i) => '<Relationship Id="rLink' + (i + 1) + '" Type="' + R + 'hyperlink" Target="' + X(encodeURI(decodeURI(u.replace(/%(?![0-9a-f]{2})/gi, '%25')))) + '" TargetMode="External"/>').join(''))]
+  ];
+  return zipStore(files);
+}
+
+// 圧縮なしの ZIP（docx は ZIP 形式）
+function zipStore(files) {
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = table[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const enc = new TextEncoder(), parts = [], central = [];
+  const rec = (size, fields) => { const v = new DataView(new ArrayBuffer(size)); let o = 0; fields.forEach(([n, val]) => { if (n === 2) v.setUint16(o, val, true); else v.setUint32(o, val, true); o += n; }); return new Uint8Array(v.buffer); };
+  let offset = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), c = crc(d);
+    const local = rec(30, [[4, 0x04034b50], [2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]]);
+    parts.push(local, n, d);
+    central.push(rec(46, [[4, 0x02014b50], [2, 20], [2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0], [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]), n);
+    offset += local.length + n.length + d.length;
+  });
+  const size = central.reduce((a, b) => a + b.length, 0);
+  const end = rec(22, [[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0]]);
+  return new Blob([...parts, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+$('saveDocx').onclick = () => {
+  if (!hasText()) return;
+  try { download(makeDocx(resultHtml()), baseName() + '.docx'); }
+  catch (e) { $('msg').textContent = 'Word ファイルを作れませんでした: ' + e.message; }
+};
+async function readFile(f) {
+  if (!f) return;
+  if (!/\.(md|markdown|txt|html?)$/i.test(f.name) && !/^text\//.test(f.type)) { $('msg').textContent = '読み込めるのは、Markdown（.md）、HTML、テキストのファイルです。'; return; }
+  if (f.size > 2 * 1024 * 1024) { $('msg').textContent = 'ファイルが大きすぎます（2MB まで）。'; return; }
+  const buf = await f.arrayBuffer(), head = new Uint8Array(buf.slice(0, 2));
+  let text;
+  if (head[0] === 0xFF && head[1] === 0xFE) text = new TextDecoder('utf-16le').decode(buf);
+  else { try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder('shift_jis').decode(buf); } }
+  if (!canReplace('読み込むファイル')) return;
+  md.value = text.replace(/\r\n?/g, '\n'); loadedText = md.value; loaded = '「' + f.name + '」を読み込みました。'; fileName = f.name;
+  update(); md.scrollTop = 0; out.scrollTop = 0;
+}
+function canReplace(what) {
+  const cur = md.value;
+  return !cur.trim() || cur === loadedText || Object.values(SAMPLES).includes(cur) || confirm('いま書いている内容は、' + what + 'に置きかわります。よろしいですか？');
+}
+const say = t => { $('msg').textContent = t; };
+// AI の回答を貼る（クリップボードが読めない端末では、欄を選んで手で貼ってもらう）
+$('paste').onclick = async () => {
+  let text;
+  try { text = navigator.clipboard && await navigator.clipboard.readText(); } catch (e) { text = undefined; }
+  if (text === undefined || text === null) {
+    if (!canReplace('貼りつける回答')) return;
+    md.focus(); md.select();
+    say('この端末では自動で貼れませんでした。欄の中を選んだので、Ctrl+V（Mac は ⌘+V、スマホは長押し →「ペースト」）で貼ってください。');
+    return;
+  }
+  if (!text.trim()) { say('コピーされた文字がありません。AI の回答の下にある「コピー」ボタンを押してから、もう一度ためしてください。'); return; }
+  if (!canReplace('貼りつける回答')) return;
+  md.value = text.replace(/\r\n?/g, '\n').replace(/ /g, ' ').trim() + '\n';
+  loadedText = md.value; fileName = ''; loaded = 'AI の回答を貼りつけました。右の「🖨 印刷」で PDF にも保存できます。';
+  update(); md.scrollTop = 0; out.scrollTop = 0;
+};
+// 書いた内容をコピー（AI に渡す用）
+$('copy').onclick = async () => {
+  if (!md.value.trim()) { say('コピーする内容がありません。'); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(md.value); ok = true; } catch (e) {
+    try { md.focus(); md.select(); ok = document.execCommand('copy'); } catch (e2) {}
+  }
+  say(ok ? 'コピーしました。AI の入力欄に貼りつけて送れます。' : 'コピーできませんでした。欄の中を全部選んで、手でコピーしてください。');
+};
+$('open').onclick = () => $('file').click();
+$('file').onchange = () => { readFile($('file').files[0]); $('file').value = ''; };
+const leftBox = md.closest('.box');
+const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
+let depth = 0;
+leftBox.addEventListener('dragenter', e => { if (hasFiles(e)) { e.preventDefault(); depth++; leftBox.classList.add('drag'); } });
+leftBox.addEventListener('dragleave', e => { if (hasFiles(e) && depth > 0 && --depth === 0) leftBox.classList.remove('drag'); });
+// 欄の外に落としても、ブラウザがファイルを開いて画面が切りかわらないようにする
+window.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = leftBox.contains(e.target) ? 'copy' : 'none'; } });
+window.addEventListener('drop', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); depth = 0; leftBox.classList.remove('drag');
+  if (leftBox.contains(e.target)) readFile(e.dataTransfer.files[0]);
+});
+$('clear').onclick = () => { loaded = ''; fileName = ''; md.value = ''; update(); md.focus(); };
+md.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); md.setRangeText('  ', md.selectionStart, md.selectionEnd, 'end'); update(); } });
+Object.keys(SAMPLES).forEach(k => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = k;
+  b.onclick = () => { loaded = ''; fileName = ''; md.value = SAMPLES[k]; update(); md.focus(); };
+  $('chips').appendChild(b);
+});
+let init = ''; try { init = localStorage.getItem('lab-md') || ''; } catch (e) {}
+md.value = init || SAMPLES['全部のせ'];
+update();
+})();
+</script>
+</body>
+</html>
