@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NCA / Neural Cellular Automata — ALIFE Collection</title>
-<meta name="google-adsense-account" content="ca-pub-8860612143084575">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8860612143084575"
-     crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SYSH72RB4"></script>
 <script>
@@ -101,7 +98,7 @@
 </head>
 <body><div id="app"><button id="menuToggle" aria-label="設定 / Settings" aria-controls="sidebar" aria-expanded="false">⚙</button><div id="sidebarBackdrop"></div>
 <main id="stage"><div id="stats">モデルを読み込み中 / Loading model…</div><canvas id="canvas" width="576" height="576" aria-label="NCAの成長と自己修復 / Neural cellular automaton"></canvas><p id="stageHint">ドラッグで削る・種を置く / Drag to erase or plant a seed</p><div id="transport"><button id="play" class="primary" disabled>再生 / Play</button><button id="step" disabled>1ステップ / Step</button></div></main>
-<aside id="sidebar"><div><div class="links"><a href="../index.html">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>Neural Cellular Automata</h1><p class="sub">ニューラル・セルオートマトン / NCA</p><p class="sub">1つの種から形が育ち、傷ついた部分が再生する。細胞ごとに同じ小さなニューラルネットを動かします。</p></div>
+<aside id="sidebar"><div><div class="links"><a href="../alife/">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>Neural Cellular Automata</h1><p class="sub">ニューラル・セルオートマトン / NCA</p><p class="sub">1つの種から形が育ち、傷ついた部分が再生する。細胞ごとに同じ小さなニューラルネットを動かします。</p></div>
 <div class="card"><h2>モデル / Model</h2><label for="pattern">形 / Pattern</label><select id="pattern"><option value="lizard">🦎 トカゲ / Lizard</option><option value="butterfly">🦋 蝶 / Butterfly</option><option value="tree">🎄 木 / Tree</option></select><label for="training">学習方法 / Training</label><select id="training"><option value="3">自己修復 / Regenerating</option><option value="2">維持 / Persistent</option><option value="1">成長 / Growing</option></select><p id="modelHint" class="note"></p><p id="notice" role="status"></p><button id="retry" hidden>再読み込み / Retry</button></div>
 <div class="card"><h2>実験 / Experiment</h2><div class="btnrow"><button id="reset" disabled>種から / Reset</button><button id="grow" disabled>200歩進める / +200</button></div><label for="tool">操作 / Tool</label><select id="tool"><option value="erase">削る / Erase</option><option value="seed">種を置く / Plant seed</option></select><label for="brush">消しゴムの半径 / Eraser radius: <span id="brushValue">8</span></label><input id="brush" type="range" min="2" max="18" value="8"><button id="clear" disabled>すべて消す / Clear all</button><p class="note">種まで全部消すと再生しません。「種から」でやり直せます。<br>Erasing every living cell prevents regrowth. Reset to start again.</p></div>
 <div class="card"><h2>表示と速度 / View &amp; Speed</h2><label for="speed">目標速度 / Target steps per second</label><select id="speed"><option value="5">5</option><option value="15">15</option><option value="30" selected>30</option><option value="60">60</option></select><label for="rotation">知覚の回転 / Perception rotation: <span id="rotationValue">0</span>°</label><input id="rotation" type="range" min="-180" max="180" step="15" value="0"><label for="view">表示 / Display</label><select id="view"><option value="color">外見 / Appearance</option><option value="state">内部状態 / Internal state</option></select><button id="save" disabled>PNG保存 / Save PNG</button><p class="note">速度は端末性能によって変わります。回転は細胞の知覚方向を変える実験です。<br>Actual speed depends on your device. Rotation changes the cells’ perception frame.</p></div>

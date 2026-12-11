@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>捕食者・被食者 / Flocking &amp; Food — ALIFE Collection</title>
-<meta name="google-adsense-account" content="ca-pub-8860612143084575">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8860612143084575"
-     crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SYSH72RB4"></script>
 <script>
@@ -101,7 +98,7 @@
 </head>
 <body><div id="app"><button id="menuToggle" aria-label="設定 / Settings" aria-controls="sidebar" aria-expanded="false">⚙</button><div id="sidebarBackdrop"></div>
 <main id="stage"><canvas id="canvas" aria-label="捕食者・被食者の生態系 / Predator-prey ecosystem"></canvas><div id="stats"></div><div id="transport"><button id="play" class="primary">⏸ 一時停止 / Pause</button><button id="step">1ステップ / Step</button></div></main>
-<aside id="sidebar"><div><div class="links"><a href="../index.html">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>捕食者・被食者モデル</h1><p class="sub" lang="en">Flocking &amp; Food / Predator–Prey</p><p class="sub">餌を探す群れと、それを追う捕食者。採食・繁殖・飢餓が個体数を変えます。</p></div>
+<aside id="sidebar"><div><div class="links"><a href="../alife/">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>捕食者・被食者モデル</h1><p class="sub" lang="en">Flocking &amp; Food / Predator–Prey</p><p class="sub">餌を探す群れと、それを追う捕食者。採食・繁殖・飢餓が個体数を変えます。</p></div>
 <div class="card"><h2>個体数の推移 / Populations</h2><div class="legend"><span style="color:#5ad1c7">▲ 被食者 / Prey</span><span style="color:#f48478">◆ 捕食者 / Predators</span><span style="color:#e0bf64">● 餌 / Food</span></div><canvas id="chart" width="560" height="220" aria-label="被食者・捕食者の個体数グラフ / Population history"></canvas><p class="note">縦軸: 個体数（共通尺度）・横軸: 直近180秒<br>Population counts on a shared scale; last 180 simulated seconds.</p><p id="notice" role="status"></p></div>
 <div class="card"><h2>初期条件 / Starting conditions</h2><label for="preset">シナリオ / Scenario</label><select id="preset"><option value="ecosystem">生態系 / Ecosystem</option><option value="forage">捕食者なし / Foraging only</option><option value="scarce">餌不足 / Scarce food</option></select><label for="seed">乱数シード / Random seed</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="42"><button id="reset">初期化 / Restart</button><p class="note">同じ設定・シード・操作順なら同じ計算結果。<br>Same seed, settings and simulation-step inputs reproduce the run.</p></div>
 <div class="card"><h2>パラメータ / Parameters</h2><label for="regrow">餌の再生時間 / Regrowth: <span id="regrowValue"></span>s</label><input id="regrow" type="range" min="5" max="60" value="18"><label for="flock">群れの強さ / Flocking: <span id="flockValue"></span></label><input id="flock" type="range" min="0" max="3" step="0.1" value="1"><label for="fear">逃避の強さ / Escape: <span id="fearValue"></span></label><input id="fear" type="range" min="0" max="3" step="0.1" value="1.5"><label for="birth">被食者の繁殖率 / Prey birth rate: <span id="birthValue"></span>/s</label><input id="birth" type="range" min="0" max="0.2" step="0.01" value="0.08"><p class="note">繁殖には十分なエネルギーと待ち時間も必要。<br>Birth also requires sufficient energy and a cooldown.</p></div>

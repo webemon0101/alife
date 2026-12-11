@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hamzworkerz.com/</loc></url>
+  <url><loc>https://hamzworkerz.com/alife/</loc></url>
   <url><loc>https://hamzworkerz.com/about.html</loc></url>
   <url><loc>https://hamzworkerz.com/tortoise/</loc></url>
   <url><loc>https://hamzworkerz.com/tortoise/about.html</loc></url>
+  <url><loc>https://hamzworkerz.com/feedback/</loc></url>
+  <url><loc>https://hamzworkerz.com/feedback/about.html</loc></url>
   <url><loc>https://hamzworkerz.com/alife-history/</loc></url>
   <url><loc>https://hamzworkerz.com/en/alife-history/</loc></url>
   <url><loc>https://hamzworkerz.com/game-of-life/</loc></url>

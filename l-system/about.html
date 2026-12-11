@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>L-System / エルシステム — 使い方・理論背景</title>
-<meta name="google-adsense-account" content="ca-pub-8860612143084575">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8860612143084575"
-     crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SYSH72RB4"></script>
 <script>
@@ -57,7 +54,7 @@
   .refs li{ margin-bottom:8px; }
 </style>
 </head>
-<body><nav><a href="../index.html">← 図鑑 / Gallery</a><a href="index.html">実験する / Simulator →</a></nav><article><h1>L-System（エルシステム）</h1><p class="lead">Self-similar plant growth — 書き換え規則から生まれる植物の形</p>
+<body><nav><a href="../alife/">← 図鑑 / Gallery</a><a href="index.html">実験する / Simulator →</a></nav><article><h1>L-System（エルシステム）</h1><p class="lead">Self-similar plant growth — 書き換え規則から生まれる植物の形</p>
 <h2>使い方 / Getting started</h2><p>シダ状・枝分かれ・低木状・コッホ曲線から選び、世代数や角度を変えてください。開始文字列と規則を編集し「適用」を押すと、自分のモデルを描けます。「次の世代」は全ての文字にもう一度規則を適用します。</p><p lang="en">Choose a fern-like plant, branching tree, bush-like plant, or Koch curve. Adjust generations and turn angles, or edit the axiom and rules and press Apply. Next advances by one rewriting generation.</p><ul><li>ドラッグで移動、ホイールや拡大率でズーム。「全体表示」で戻ります。 / Drag to pan, zoom with the wheel or slider, and use Fit to restore the full view.</li><li>「描画」は線を順番に表示し、途中で停止・再開できます。 / Draw reveals the lines sequentially; pause and resume at any time.</li><li>PNG保存は現在の表示を保存します。スマートフォンでは⚙で設定を開きます。 / Save the current view as PNG. On mobile, open settings with ⚙.</li></ul>
 <h2>文字列を並列に書き換える / Parallel rewriting</h2><p>L-System（Lindenmayer system）は、開始文字列と書き換え規則から世代ごとの文字列を生成する仕組みです。同じ世代の文字は全て、その世代の開始時の文字列をもとに置き換えます。置き換え直後の文字に同じ世代でもう一度規則を適用することはありません。</p><div class="eqn">Axiom: F<br>Rule: F → F[+F]F[-F]F<br>Generation 0: F<br>Generation 1: F[+F]F[-F]F</div><p lang="en">An L-system generates strings by rewriting all symbols in parallel. A rule applies once per generation to each symbol in the previous string. Symbols without a rule remain unchanged.</p>
 <h2>文字を枝に変える / Turtle interpretation</h2><p>仮想のペンが上向きに原点から出発し、文字列を読み進めます。F・Gは線を描いて前進、fは描かずに前進、+は左回転、-は右回転です。[で位置・向きを保存し、]で保存した状態に戻るため、幹から枝分かれできます。Xなどの文字は描画せず、次の世代の書き換えに使います。</p><p lang="en">A virtual pen starts at the origin facing up. F/G draw forward; f moves without drawing; + turns left and - turns right. Brackets save and restore position and heading, creating branches. Other uppercase letters are rewriting placeholders.</p><p class="note">規則は1行に1つ、例：<code>F=FF</code>。空の右辺はその文字を消します。開始文字列と各規則の [ ] は対応させてください。 / Enter one rule per line. An empty replacement deletes a symbol. Brackets must balance within the axiom and each replacement.</p>

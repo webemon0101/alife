@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>L-System / エルシステム — ALIFE図鑑</title>
-<meta name="google-adsense-account" content="ca-pub-8860612143084575">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8860612143084575"
-     crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SYSH72RB4"></script>
 <script>
@@ -101,7 +98,7 @@
 </head>
 <body><div id="app"><button id="menuToggle" aria-label="設定 / Settings" aria-controls="sidebar" aria-expanded="false">⚙</button><div id="sidebarBackdrop"></div>
 <main id="stage"><canvas id="canvas" aria-label="L-System plant drawing"></canvas><div id="stats"></div><div id="transport"><button id="grow" class="primary">▶ 描画 / Draw</button><button id="next">次の世代 / Next</button></div></main>
-<aside id="sidebar"><div><div class="links"><a href="../index.html">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>L-System（エルシステム）</h1><p class="sub">植物の自己相似成長 / Self-similar plant growth</p><p class="sub">文字を書き換えて、枝を伸ばす。同じルールの繰り返しから植物のような形が生まれます。</p></div>
+<aside id="sidebar"><div><div class="links"><a href="../alife/">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>L-System（エルシステム）</h1><p class="sub">植物の自己相似成長 / Self-similar plant growth</p><p class="sub">文字を書き換えて、枝を伸ばす。同じルールの繰り返しから植物のような形が生まれます。</p></div>
 <div class="card"><h2>モデル / Model</h2><label for="preset">プリセット / Preset</label><select id="preset"><option value="fern">シダ状 / Fern-like</option><option value="tree">枝分かれ / Branching tree</option><option value="bush">低木状 / Bush-like</option><option value="koch">コッホ曲線 / Koch curve</option><option value="custom">カスタム / Custom</option></select><label for="generation">世代 / Generation: <span id="genValue"></span></label><input id="generation" type="range" min="0" max="8" value="5"><label for="angle">分岐角度 / Turn angle: <span id="angleValue"></span>°</label><input id="angle" type="range" min="0" max="90" step="0.1" value="25"></div>
 <div class="card"><h2>書き換え規則 / Rewriting rules</h2><label for="axiom">開始文字列 / Axiom</label><input id="axiom" maxlength="200" spellcheck="false" value="X"><label for="rules">1行に1規則 / One rule per line</label><textarea id="rules" rows="4" maxlength="2000" spellcheck="false"></textarea><button id="apply">適用 / Apply rules</button><p id="notice" role="status"></p><p class="note">F・G: 線を引く / draw<br>f: 移動のみ / move<br>+: 左回転 / left · −: 右回転 / right<br>[: 位置と向きを保存 / save<br>]: 保存した位置に戻る / restore<br>Xなど: 書き換え用の文字 / placeholders</p></div>
 <div class="card"><h2>表示 / Appearance</h2><label for="width">線の太さ / Stroke width</label><input id="width" type="range" min="0.5" max="5" step="0.25" value="1.5"><label class="check"><input id="taper" type="checkbox" checked> 枝先を細く / Taper branches</label><div class="btnrow"><button id="fit">全体表示 / Fit</button><button id="save">PNG保存 / Save</button></div><button id="reset">初期設定 / Reset preset</button><p class="note">ドラッグで移動、ホイールまたは下のスライダーで拡大。<br>Drag to pan; use the wheel or slider to zoom.</p><label for="zoom">拡大率 / Zoom</label><input id="zoom" type="range" min="0.5" max="4" step="0.1" value="1"></div>

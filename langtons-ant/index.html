@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ラングトンのアリ / Langton’s Ant — ALIFE図鑑</title>
-<meta name="google-adsense-account" content="ca-pub-8860612143084575">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8860612143084575"
-     crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SYSH72RB4"></script>
 <script>
@@ -106,7 +103,7 @@
 <button id="menuToggle" aria-label="設定 / Settings" aria-controls="sidebar" aria-expanded="false">⚙</button><div id="sidebarBackdrop"></div>
 <main id="stage"><canvas id="canvas" aria-label="ラングトンのアリの軌跡 / Langton's Ant simulation"></canvas><div id="stats"></div><div id="transport"><button id="play" class="primary">⏸ Pause / 一時停止</button><button id="step">1 step / 1歩</button></div></main>
 <aside id="sidebar">
-<div><div class="links"><a href="../index.html">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>ラングトンのアリ</h1><p class="sub" lang="en">Langton’s Ant</p><p class="sub">右か左か、それだけのルールから複雑な軌跡と「高速道路」が生まれます。</p></div>
+<div><div class="links"><a href="../alife/">← 図鑑 / Gallery</a><a href="about.html">解説 / About →</a></div><h1>ラングトンのアリ</h1><p class="sub" lang="en">Langton’s Ant</p><p class="sub">右か左か、それだけのルールから複雑な軌跡と「高速道路」が生まれます。</p></div>
 <div class="card"><h2>初期状態 / Start</h2><button id="reset">リセット / Reset</button><button id="highway">高速道路へ / Jump to highway</button><p class="note">基本ルール RL の白紙から12,000歩を計算して、一時停止します。</p></div>
 <div class="card"><h2>ルール / Rules</h2><label for="preset">プリセット / Preset</label><select id="preset"><option value="RL">RL — 基本 / Classic</option><option value="LLRR">LLRR — 4色 / 4 colors</option><option value="LRRRRRLLR">LRRRRRLLR — 9色 / 9 colors</option><option value="custom">カスタム / Custom</option></select><label for="rule">R: 右 / Right · L: 左 / Left</label><div class="btnrow"><input id="rule" value="RL" maxlength="12" spellcheck="false" autocomplete="off" aria-describedby="ruleHelp"><button id="apply">適用 / Apply</button></div><p id="ruleHelp" class="note">R・Lを2〜12文字。適用すると盤面がリセットされます。<br>Enter 2–12 R/L characters; applying resets the board.</p><div id="legend"></div><p id="notice" role="status"></p></div>
 <div class="card"><h2>表示と速度 / View &amp; Speed</h2><label for="speed">速度 / Steps per second: <span id="speedValue"></span></label><input id="speed" type="range" min="0" max="4" step="0.1" value="2.5"><label for="zoom">セルの大きさ / Cell size</label><input id="zoom" type="range" min="1" max="24" value="6"><label class="check"><input id="follow" type="checkbox" checked> アリを追う / Follow ant</label><div class="btnrow"><button id="fit">全体を見る / Fit</button><button id="save">PNG保存 / Save</button></div></div>

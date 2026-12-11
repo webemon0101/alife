@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NCA / Neural Cellular Automata — 使い方・理論背景</title>
-<meta name="google-adsense-account" content="ca-pub-8860612143084575">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8860612143084575"
-     crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SYSH72RB4"></script>
 <script>
@@ -57,7 +54,7 @@
   .refs li{ margin-bottom:8px; }
 </style>
 </head>
-<body><nav><a href="../index.html">← 図鑑 / Gallery</a><a href="index.html">実験する / Simulator →</a></nav><article>
+<body><nav><a href="../alife/">← 図鑑 / Gallery</a><a href="index.html">実験する / Simulator →</a></nav><article>
 <h1>Neural Cellular Automata</h1><p class="lead">NCA — 学習した細胞のルールから生まれる成長と自己修復</p>
 <h2>使い方 / Getting started</h2><p>初期状態は中央の1つの種です。まず自己修復モデルで「200歩進める」を押し、形が育つのを待ってください。処理後は一時停止します。形の一部を指やマウスで削り、再生して修復を観察できます。</p><p lang="en">Start from a seed at the center. Choose Regenerating and advance 200 steps; the simulation pauses afterward. Erase part of the pattern, then press Play to observe recovery.</p><ul><li>トカゲ・蝶・木と、3種類の学習方法を選べます。変更すると種から再開します。 / Choose lizard, butterfly or tree and one of three training regimes. Switching models resets to a seed.</li><li>「種を置く」で別の場所にも種を置けます。複数の個体の衝突や境界付近では、期待する形にならない場合があります。 / Plant more seeds to explore interactions; collisions and boundaries can disrupt the learned shape.</li><li>「すべて消す」で空の盤面にできます。残存細胞がなければ自動復活しません。 / Clear all removes the entire state; an empty board cannot regrow without a new seed.</li><li>スマートフォンの設定は⚙から開きます。PNGは現在の表示を保存します。 / Open mobile controls with ⚙. Save the current view as PNG.</li></ul>
 <h2>学習方法を比較する / Compare training regimes</h2><p><b>成長 / Growing：</b>種から目標の形になるよう学習。完成後の維持は苦手な場合があります。<br><b>維持 / Persistent：</b>成長した状態も使って学習し、形を保つことを促します。<br><b>自己修復 / Regenerating：</b>学習時に損傷を加え、残った細胞からの回復を促します。</p><p lang="en">Growing models learn to reach a target. Persistent models are also trained on evolved states to support stability. Regenerating models additionally train on damaged states. These are different pretrained networks, not a visual effect applied to the same model.</p>
