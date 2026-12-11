@@ -30,11 +30,17 @@
   html,body{margin:0;padding:0;min-height:100%;
     background:radial-gradient(ellipse at 20% 0%,#131722 0%,#0b0d12 55%),var(--bg);
     color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI",system-ui,-apple-system,sans-serif;}
-  header{max-width:1080px;margin:0 auto;padding:64px 24px 16px;}
-  header h1{font-size:30px;font-weight:700;margin:0 0 4px;letter-spacing:0.02em;}
-  header .en{font-size:18px;color:var(--accent);margin:0 0 14px;letter-spacing:0.04em;}
-  header p{font-size:14px;color:var(--text-dim);line-height:1.8;max-width:640px;margin:0;}
-  main{max-width:1080px;margin:0 auto;padding:16px 24px 48px;}
+  .hero{position:relative;min-height:clamp(380px,62vh,600px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 62%;z-index:-2;}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(to top,var(--bg) 0%,rgba(11,13,18,.82) 22%,rgba(11,13,18,0) 62%),
+      linear-gradient(to right,rgba(11,13,18,.72) 0%,rgba(11,13,18,.25) 45%,rgba(11,13,18,0) 70%);}
+  .hero-inner{width:100%;max-width:1080px;margin:0 auto;padding:96px 24px 36px;}
+  .hero h1{font-size:clamp(32px,6vw,52px);font-weight:700;margin:0 0 2px;letter-spacing:.03em;text-shadow:0 2px 18px rgba(0,0,0,.55);}
+  .hero .en{font-size:clamp(16px,2.4vw,20px);color:var(--accent);margin:0 0 14px;letter-spacing:.14em;text-shadow:0 1px 10px rgba(0,0,0,.6);}
+  .hero p{font-size:15px;color:#cfd5e1;line-height:1.8;max-width:520px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.7);}
+  main{max-width:1080px;margin:0 auto;padding:0 24px 48px;}
   section{margin-top:36px;}
   section h2{font-size:16px;margin:0 0 14px;padding-left:10px;border-left:3px solid var(--accent);letter-spacing:0.04em;}
   section:nth-of-type(2) h2{border-color:var(--accent2);}
@@ -53,10 +59,13 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>ハムズワーカーズ</h1>
-  <div class="en">hamzWorkerz</div>
-  <p>本と、人工生命の図鑑。作って、動かして、触ってわかるものを並べています。</p>
+<header class="hero">
+  <img src="img/hero.jpg" srcset="img/hero-sm.jpg 800w, img/hero.jpg 1600w" sizes="100vw" alt="巻き貝を背負って砂浜を歩くハムスター" width="1600" height="900" fetchpriority="high">
+  <div class="hero-inner">
+    <h1>ハムズワーカーズ</h1>
+    <div class="en">hamzWorkerz</div>
+    <p>本と、人工生命の図鑑。作って、動かして、触ってわかるものを並べています。</p>
+  </div>
 </header>
 <main>
   <section>
