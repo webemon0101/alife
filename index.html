@@ -44,6 +44,8 @@
   .card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none;}
   .card b{display:block;font-size:16px;margin-bottom:6px;}
   .card span{display:block;font-size:13px;color:var(--text-dim);line-height:1.7;}
+  .card.book{display:flex;gap:14px;align-items:flex-start;}
+  .card.book img{width:72px;height:auto;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.5);flex:none;}
   footer{max-width:1080px;margin:0 auto;padding:24px 24px 56px;border-top:1px solid var(--panel-border);
     font-size:13px;color:var(--text-dim);display:flex;flex-wrap:wrap;gap:8px 22px;}
   footer a{color:var(--text-dim);text-decoration:none;}
@@ -69,8 +71,8 @@
     <div class="grid">
       <a class="card" href="books/markdown/"><b>本のサポートページ</b><span>Markdown の本の補足資料とテンプレートです。</span></a>
       <a class="card" href="apps/markdown/"><b>本のアプリ：Markdown 体験</b><span>書いた Markdown がどう表示されるかをその場で試せます。</span></a>
-      <a class="card" href="https://www.amazon.co.jp/dp/B0HTKFSLRX" target="_blank" rel="noopener"><b>就活生がAIを武器にする本① Markdown入門</b><span>Kindle 版。Amazon の販売ページを開きます。</span></a>
-      <a class="card" href="https://www.amazon.co.jp/dp/B0HNWFPSTF" target="_blank" rel="noopener"><b>AIはなぜヒトみたいに喋るのか？</b><span>Kindle 版。Amazon の販売ページを開きます。</span></a>
+      <a class="card book" href="https://www.amazon.co.jp/dp/B0HTKFSLRX" target="_blank" rel="noopener"><img src="img/book-markdown.jpg" alt="就活生がAIを武器にする本① Markdown入門 の表紙" width="72" height="115" loading="lazy"><div><b>就活生がAIを武器にする本① Markdown入門</b><span>Kindle 版。Amazon の販売ページを開きます。</span></div></a>
+      <a class="card book" href="https://www.amazon.co.jp/dp/B0HNWFPSTF" target="_blank" rel="noopener"><img src="img/book-ai-talk.jpg" alt="AIはなぜヒトみたいに喋るのか？ の表紙" width="72" height="115" loading="lazy"><div><b>AIはなぜヒトみたいに喋るのか？</b><span>Kindle 版。Amazon の販売ページを開きます。</span></div></a>
     </div>
   </section>
 </main>
