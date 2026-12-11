@@ -53,6 +53,15 @@
   .card span{display:block;font-size:13px;color:var(--text-dim);line-height:1.7;}
   .card.book{display:flex;gap:16px;align-items:flex-start;}
   .card.book img{width:76px;height:auto;border-radius:4px;box-shadow:0 4px 12px rgba(60,40,20,.3);flex:none;}
+  .mvs{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+  .mv{display:block;color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s;}
+  .mv:hover,.mv:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px rgba(120,90,50,.18);outline:none;}
+  .mv .thumb{display:block;position:relative;aspect-ratio:16/9;background:#000;}
+  .mv .thumb img,.mv .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;}
+  .mv .thumb::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8924a' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/60% no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.3);}
+  .mv.on .thumb::after{display:none;}
+  .mv b{display:block;font-size:15px;padding:12px 16px 0;}
+  .mv .sub{display:block;font-size:12px;color:var(--text-dim);padding:2px 16px 14px;}
   footer{max-width:1080px;margin:0 auto;padding:24px 24px 56px;border-top:1px solid var(--panel-border);
     font-size:13px;color:var(--text-dim);display:flex;flex-wrap:wrap;gap:8px 22px;}
   footer a{color:var(--text-dim);text-decoration:none;}
@@ -79,6 +88,15 @@
     </div>
   </section>
   <section>
+    <h2>MV</h2>
+    <div class="grid mvs">
+      <a class="mv" href="https://youtu.be/RhQqLAUO780" data-id="RhQqLAUO780" target="_blank" rel="noopener"><span class="thumb"><img src="img/mv-1.jpg" alt="" width="640" height="360" loading="lazy"></span><b>まわす</b><span class="sub">AIが作ったMV</span></a>
+      <a class="mv" href="https://youtu.be/IEMSdVJvu0I" data-id="IEMSdVJvu0I" target="_blank" rel="noopener"><span class="thumb"><img src="img/mv-2.jpg" alt="" width="640" height="360" loading="lazy"></span><b>マヨってさいこー！</b><span class="sub">AIが作ったMV</span></a>
+      <a class="mv" href="https://youtu.be/_WGnLT1NR4Q" data-id="_WGnLT1NR4Q" target="_blank" rel="noopener"><span class="thumb"><img src="img/mv-3.jpg" alt="" width="640" height="360" loading="lazy"></span><b>あめモン！</b><span class="sub">AIが作ったMV</span></a>
+      <a class="mv" href="https://youtu.be/vDgb6DtnSQc" data-id="vDgb6DtnSQc" target="_blank" rel="noopener"><span class="thumb"><img src="img/mv-4.jpg" alt="" width="640" height="360" loading="lazy"></span><b>Wonder Lip！</b><span class="sub">AIが作ったMV</span></a>
+    </div>
+  </section>
+  <section>
     <h2>ALIFE図鑑</h2>
     <div class="grid">
       <a class="card" href="alife/"><b>ALIFE図鑑</b><span>ブラウザで動かせる人工生命のシミュレーターと解説の一覧。</span></a>
@@ -92,5 +110,19 @@
   <a href="https://forms.gle/bMW94AYhLcrwzMHJ9" target="_blank" rel="noopener">お問い合わせ</a>
   <span>© hamzWorkerz</span>
 </footer>
+<script>
+document.querySelectorAll('.mv').forEach(function(a){
+  a.addEventListener('click',function(e){
+    if(a.classList.contains('on'))return;
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;f.title=a.querySelector('b').textContent;
+    var t=a.querySelector('.thumb');t.textContent='';t.appendChild(f);
+    a.classList.add('on');a.removeAttribute('href');
+  });
+});
+</script>
 </body>
 </html>
