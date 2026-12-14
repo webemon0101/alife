@@ -132,7 +132,10 @@
   <section>
     <h2>ポモドーロタイマー</h2>
     <div class="grid mvs">
-      <a class="mv" href="https://www.youtube.com/watch?v=B8xFZYR0Oig&amp;list=PLdp9Jor42F_u_yWh2W4MhXQznLVTPPb78" data-id="B8xFZYR0Oig" data-list="PLdp9Jor42F_u_yWh2W4MhXQznLVTPPb78" target="_blank" rel="noopener"><span class="thumb"><img src="img/pomodoro.jpg" alt="" width="640" height="360" loading="lazy"></span><b>学習用途別ポモドーロタイマー</b><span class="sub">暗記・定着・読解・演習・計算のプレイリスト</span></a>
+      <a class="mv" href="https://youtu.be/B8xFZYR0Oig" data-id="B8xFZYR0Oig" target="_blank" rel="noopener"><span class="thumb"><img src="img/pomodoro-1.jpg" alt="" width="640" height="360" loading="lazy"></span><b>暗記に効くBGM</b><span class="sub">25分＋5分×4セット・74 BPM</span></a>
+      <a class="mv" href="https://youtu.be/EpxRg1vmbyU" data-id="EpxRg1vmbyU" target="_blank" rel="noopener"><span class="thumb"><img src="img/pomodoro-2.jpg" alt="" width="640" height="360" loading="lazy"></span><b>読解に効くBGM</b><span class="sub">25分＋5分×4セット・94 BPM</span></a>
+      <a class="mv" href="https://youtu.be/RLh74QTxK5Y" data-id="RLh74QTxK5Y" target="_blank" rel="noopener"><span class="thumb"><img src="img/pomodoro-3.jpg" alt="" width="640" height="360" loading="lazy"></span><b>演習に効くBGM</b><span class="sub">25分＋5分×4セット・110 BPM</span></a>
+      <a class="mv" href="https://youtu.be/EM2MXjQb6bY" data-id="EM2MXjQb6bY" target="_blank" rel="noopener"><span class="thumb"><img src="img/pomodoro-4.jpg" alt="" width="640" height="360" loading="lazy"></span><b>計算に効くBGM</b><span class="sub">15分＋3分×6セット・150 BPM</span></a>
     </div>
   </section>
   <section>
@@ -154,7 +157,7 @@ document.querySelectorAll('.mv').forEach(function(a){
     if(a.classList.contains('on'))return;
     e.preventDefault();
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0'+(a.dataset.list?'&list='+a.dataset.list:'');
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen=true;f.title=a.querySelector('b').textContent;
     var t=a.querySelector('.thumb');t.textContent='';t.appendChild(f);
