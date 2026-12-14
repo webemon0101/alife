@@ -130,6 +130,12 @@
     </div>
   </section>
   <section>
+    <h2>ポモドーロタイマー</h2>
+    <div class="grid mvs">
+      <a class="mv" href="https://www.youtube.com/watch?v=B8xFZYR0Oig&amp;list=PLdp9Jor42F_u_yWh2W4MhXQznLVTPPb78" data-id="B8xFZYR0Oig" data-list="PLdp9Jor42F_u_yWh2W4MhXQznLVTPPb78" target="_blank" rel="noopener"><span class="thumb"><img src="img/pomodoro.jpg" alt="" width="640" height="360" loading="lazy"></span><b>学習用途別ポモドーロタイマー</b><span class="sub">暗記・定着・読解・演習・計算のプレイリスト</span></a>
+    </div>
+  </section>
+  <section>
     <h2>グッズ</h2>
     <div class="grid">
       <a class="card book" href="https://suzuri.jp/hamzworkerz" target="_blank" rel="noopener"><img class="goods" src="img/goods-keyholder.jpg" alt="中央にネズミがいる魔方陣のアクリルキーホルダー。「自分を信じろ！」の文字入り" width="120" height="120" loading="lazy"><div><b>合格グッズ</b><span>「自分を信じろ！」の魔方陣キーホルダーなど。<br>SUZURI の販売ページを開きます。</span></div></a>
@@ -148,7 +154,7 @@ document.querySelectorAll('.mv').forEach(function(a){
     if(a.classList.contains('on'))return;
     e.preventDefault();
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0'+(a.dataset.list?'&list='+a.dataset.list:'');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen=true;f.title=a.querySelector('b').textContent;
     var t=a.querySelector('.thumb');t.textContent='';t.appendChild(f);
