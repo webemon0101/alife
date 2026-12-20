@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>1973年度 東工大 大問1（整数）の解答</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #edf1eb; color: #223b38; font-family: "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif; line-height: 1.9; }
+  main { max-width: 660px; margin: 0 auto; padding: 32px 18px 40px; }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .04em; }
+  p.sub { margin: 0 0 18px; font-size: 14px; color: #5d7069; }
+  section { background: #fffdf7; border: 1px solid #c9d5c9; border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 8px 24px #223b3810; }
+  h2 { font-size: 17px; color: #17675b; margin: 0 0 6px; }
+  .m { font-family: "Times New Roman", "Hiragino Mincho ProN", serif; font-size: 1.06em; white-space: nowrap; }
+  .ans { font-size: 17px; text-align: center; line-height: 2.1; }
+  p { margin: 6px 0; }
+  p.back { margin-top: 24px; font-size: 13px; } p.back a { color: #5d7069; }
+</style>
+</head>
+<body>
+<main>
+  <h1>1973年度 東工大 大問1（整数）　記述答案</h1>
+  <p class="sub">「整数の組 (p, q) をすべて求めよ」の問題の記述答案です。問題文は載せていません。</p>
+
+  <section>
+    <h2>解答</h2>
+    <p>与えられた条件を (*) とする。</p>
+    <p class="m" style="text-align:center">(*)　0 &lt; |p/q − 2/3| &lt; 1/q²</p>
+    <p>分母に q があるから q ≠ 0 である。</p>
+    <p>|p/q − 2/3| = |3p − 2q| / (3|q|) であり、3|q| &gt; 0 なので、(*) の各辺に 3|q| を掛けると、(*) は次と同値である。</p>
+    <p class="m" style="text-align:center">0 &lt; |3p − 2q| &lt; 3/|q|　…①</p>
+    <p>3p − 2q は整数であるから、|3p − 2q| &gt; 0 のとき |3p − 2q| ≧ 1 である。よって①が成り立つならば</p>
+    <p class="m" style="text-align:center">1 ≦ |3p − 2q| &lt; 3/|q|</p>
+    <p>であり、1 &lt; 3/|q| すなわち |q| &lt; 3 を得る。q は 0 でない整数なので、q = ±1, ±2 である。以下、この4つの場合について①を満たす整数 p を求める。</p>
+    <p>(i) q = 1 のとき。①は 0 &lt; |3p − 2| &lt; 3 となる。これは −3 &lt; 3p − 2 &lt; 3 かつ 3p − 2 ≠ 0 と同値である。3p − 2 は 3 で割って 1 余る整数だから、−3 より大きく 3 より小さいものは −2, 1 であり、どちらも 0 ではない。よって p = 0, 1。</p>
+    <p>(ii) q = −1 のとき。①は 0 &lt; |3p + 2| &lt; 3 となる。3p + 2 は 3 で割って 2 余る整数だから、−3 より大きく 3 より小さいものは −1, 2 であり、どちらも 0 ではない。よって p = −1, 0。</p>
+    <p>(iii) q = 2 のとき。①は 0 &lt; |3p − 4| &lt; 3/2 となる。3p − 4 は 3 で割って 2 余る整数だから …, −4, −1, 2, 5, … のどれかである。絶対値が 3/2 より小さいものは −1 だけで、0 ではない。よって p = 1。</p>
+    <p>(iv) q = −2 のとき。①は 0 &lt; |3p + 4| &lt; 3/2 となる。3p + 4 は 3 で割って 1 余る整数だから …, −5, −2, 1, 4, … のどれかである。絶対値が 3/2 より小さいものは 1 だけで、0 ではない。よって p = −1。</p>
+    <p>(i)〜(iv) のそれぞれで、求めた p は①を満たしている。また、①と (*) は同値であり、q = ±1, ±2 以外では①が成り立たないから、これで過不足なく求まった。</p>
+    <p>したがって、求める整数の組は次の6組である。</p>
+    <div class="ans m">(p, q) = (0, 1), (1, 1), (0, −1), (−1, −1), (1, 2), (−1, −2)</div>
+  </section>
+
+  <p class="back"><a href="../">第1日 類題の解答</a></p>
+</main>
+</body>
+</html>
