@@ -55,8 +55,6 @@
   .card span{display:block;font-size:13px;color:var(--text-dim);line-height:1.7;}
   .card.book{display:flex;gap:16px;align-items:flex-start;}
   .card.book img{width:76px;height:auto;border-radius:4px;box-shadow:0 4px 12px rgba(60,40,20,.3);flex:none;}
-  .latest{position:relative;aspect-ratio:16/9;max-width:640px;background:#000;border-radius:10px;overflow:hidden;}
-  .latest iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
   .mvs{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
   .mv{display:block;color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s;}
   .mv:hover,.mv:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px rgba(120,90,50,.18);outline:none;}
@@ -97,7 +95,14 @@
 <main>
   <section>
     <h2>最新の動画</h2>
-    <div class="latest"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU1gOCSJOuLKCuvhdAg_GxEg&amp;rel=0" title="ハムズワーカーズ YouTube 最新の動画" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="grid mvs">
+      <!--LATEST-START-->
+      <a class="mv" href="https://youtu.be/innRtZSHscQ" data-id="innRtZSHscQ" target="_blank" rel="noopener"><span class="thumb"><img src="img/latest/innRtZSHscQ.jpg" alt="" width="640" height="360" loading="lazy"></span><b>【名作をAIが解説】「6分31秒でわかる　老子『道徳経（老子道徳経）』」</b><span class="sub">2026/12/20 公開</span></a>
+      <a class="mv" href="https://youtu.be/gvhAB6GxXDs" data-id="gvhAB6GxXDs" target="_blank" rel="noopener"><span class="thumb"><img src="img/latest/gvhAB6GxXDs.jpg" alt="" width="640" height="360" loading="lazy"></span><b>【名作をAIが解説】「かわいくわかる　老子『道徳経（老子道徳経）』」</b><span class="sub">2026/12/20 公開</span></a>
+      <a class="mv" href="https://youtu.be/uOLd_5QFdms" data-id="uOLd_5QFdms" target="_blank" rel="noopener"><span class="thumb"><img src="img/latest/uOLd_5QFdms.jpg" alt="" width="640" height="360" loading="lazy"></span><b>【名作をAIが解説】「1分5秒でわかる　老子『道徳経（老子道徳経）』」</b><span class="sub">2026/12/20 公開</span></a>
+      <a class="mv" href="https://youtu.be/38GUUeZjpgw" data-id="38GUUeZjpgw" target="_blank" rel="noopener"><span class="thumb"><img src="img/latest/38GUUeZjpgw.jpg" alt="" width="640" height="360" loading="lazy"></span><b>錯視:踊るサンタ(？)の写真(スクショ)が撮れたら凄い！　#サンタクロース #ジングルベル　#錯視</b><span class="sub">2026/12/20 公開</span></a>
+      <!--LATEST-END-->
+    </div>
   </section>
   <section>
     <h2>ALIFE図鑑</h2>
