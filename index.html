@@ -55,6 +55,8 @@
   .card span{display:block;font-size:13px;color:var(--text-dim);line-height:1.7;}
   .card.book{display:flex;gap:16px;align-items:flex-start;}
   .card.book img{width:76px;height:auto;border-radius:4px;box-shadow:0 4px 12px rgba(60,40,20,.3);flex:none;}
+  .latest{position:relative;aspect-ratio:16/9;max-width:640px;background:#000;border-radius:10px;overflow:hidden;}
+  .latest iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
   .mvs{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
   .mv{display:block;color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s;}
   .mv:hover,.mv:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px rgba(120,90,50,.18);outline:none;}
@@ -93,6 +95,10 @@
   </div>
 </header>
 <main>
+  <section>
+    <h2>最新の動画</h2>
+    <div class="latest"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU1gOCSJOuLKCuvhdAg_GxEg&amp;rel=0" title="ハムズワーカーズ YouTube 最新の動画" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </section>
   <section>
     <h2>ALIFE図鑑</h2>
     <div class="grid top">
