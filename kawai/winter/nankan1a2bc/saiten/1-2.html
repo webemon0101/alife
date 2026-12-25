@@ -24,8 +24,9 @@ p.note{font-size:.85rem;color:#555}
 <ol>
 <li>答案の写真を撮る</li>
 <li>下のボタンで依頼文をコピーする</li>
-<li>自分のAI（Geminiアプリなど）に，写真と一緒に貼って送る</li>
+<li>Gemini アプリに，写真と一緒に貼って送る</li>
 </ol>
+<p class="note">ChatGPT では途中で止まることがあります．</p>
 <button id="copy" type="button">依頼文をコピー</button>
 <p id="status" role="status"></p>
 <p class="note">依頼文には模範解答が入っています．先に自分で解いてから使ってください．<br>AIの採点は間違えることがあります．「先生に確認」と出た箇所や，納得できない箇所は先生に聞いてください．</p>
@@ -229,7 +230,7 @@ $$r_n=2n$$
     var r=document.createRange(); r.selectNodeContents(pre);
     var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
   }
-  function done(){ st.textContent='コピーしました．AIに写真と一緒に貼ってください．'; }
+  function done(){ st.textContent='コピーしました．Gemini アプリに写真と一緒に貼ってください．'; }
   function fallback(){
     selectAll();
     var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
